@@ -4,130 +4,262 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nguyễn Vũ Thùy Phương – Portfolio</title>
-<meta name="description" content="Portfolio của Nguyễn Vũ Thùy Phương: sinh viên Nhật Bản học, thiết kế web, sáng tạo nội dung.">
+<meta name="description" content="Portfolio của Nguyễn Vũ Thùy Phương: sinh viên Nhật Bản học tại USSH – VNU-HCM, thiết kế web, sáng tạo nội dung.">
+<meta name="theme-color" content="#07131F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{
-  --navy:#0F2A44;
-  --blue:#2F6FB2;
-  --white:#FFFFFF;
-  --bg:#F5F7FA;
-  --text:#2B2F36;
-  --line:#D9DEE5;
-  --muted:#5b6472;
-}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--b0:#07131F;--b1:#0B1C2E;--nv:#0F2A44;--bl:#2F6FB2;--bl2:#5B9BE0;--sv:#C9D6E3;--ink:#EEF2F6;--mu:#9FB0C3;--ln:rgba(201,214,227,.16);--serif:'Cormorant Garamond','Noto Serif JP',serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:'Be Vietnam Pro',sans-serif;color:var(--text);background:var(--white);line-height:1.7;font-size:16px}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.75 'Be Vietnam Pro',sans-serif;background:var(--b0);color:var(--ink);overflow-x:hidden}
+body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--bl2);outline-offset:3px}
 .jp{font-family:'Noto Serif JP',serif}
-.container{width:min(1080px,92%);margin:0 auto}
+.w{width:min(1180px,90%);margin:0 auto}
+section{position:relative;padding:clamp(72px,11vw,140px) 0;overflow:hidden}
+.orb{position:absolute;width:44vw;max-width:620px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(47,111,178,.22),transparent 65%);pointer-events:none}
+.pz *{animation-play-state:paused!important}
 
-/* Nav */
-header.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-weight:600;color:var(--navy);letter-spacing:.02em}
-.brand span{font-family:'Noto Serif JP',serif;color:var(--blue);margin-left:8px;font-size:.85rem;font-weight:400}
-.nav ul{display:flex;gap:26px;list-style:none}
-.nav ul a{font-size:.92rem;color:var(--text);padding:6px 0;border-bottom:1px solid transparent;transition:.2s}
-.nav ul a:hover{color:var(--blue);border-color:var(--blue)}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;color:var(--navy);cursor:pointer}
+/* progress + loader + cursor */
+#pg{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--bl),var(--bl2),var(--sv));z-index:120}
+#ld{display:none;position:fixed;inset:0;z-index:1000;background:var(--b0);place-items:center;pointer-events:none;transition:clip-path .4s cubic-bezier(.77,0,.18,1);animation:ldo .01s 1.6s forwards}
+.js #ld{display:grid}
+#ld.out{clip-path:inset(0 0 100% 0)}
+#ld svg{width:92px}
+#ld path{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr .55s .05s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes ldo{to{visibility:hidden}}
+#cd,#cr{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;display:none;transition:opacity .25s}
+.cur #cd,.cur #cr{display:block}
+#cd{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--bl2)}
+#cr{width:38px;height:38px;margin:-19px;border:1px solid rgba(201,214,227,.55);border-radius:50%;scale:1;transition:scale .3s,background .3s,border-color .3s,opacity .25s}
+#cr.hv{scale:1.7;background:rgba(91,155,224,.14);border-color:var(--bl2)}
+#cd.hid,#cr.hid{opacity:0}
+html.cur,html.cur *{cursor:none!important}
 
-/* Hero */
-.hero{background:var(--bg);border-bottom:1px solid var(--line);padding:96px 0 88px;position:relative;overflow:hidden}
-.hero::after{content:"和";font-family:'Noto Serif JP',serif;position:absolute;right:4%;bottom:-60px;font-size:20rem;line-height:1;color:var(--navy);opacity:.04;pointer-events:none}
-.hero .container{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
-/* Thay khung placeholder này bằng ảnh thật sau: <img src="assets/avatar.jpg" alt="Nguyễn Vũ Thùy Phương"> */
-.avatar{width:180px;height:180px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:600;letter-spacing:.05em;border:6px solid var(--white);box-shadow:0 0 0 1px var(--line)}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.eyebrow{font-family:'Noto Serif JP',serif;color:var(--blue);font-size:.9rem;letter-spacing:.25em;margin-bottom:10px}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--navy);line-height:1.2;font-weight:700}
-.hero .tag{margin-top:16px;color:var(--muted);font-size:1.05rem}
-.hero .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 24px;border-radius:4px;font-weight:500;font-size:.93rem;border:1px solid var(--navy);transition:.2s;cursor:pointer;font-family:inherit}
-.btn-primary{background:var(--navy);color:var(--white)}
-.btn-primary:hover{background:var(--blue);border-color:var(--blue)}
-.btn-ghost{background:transparent;color:var(--navy)}
-.btn-ghost:hover{background:var(--navy);color:var(--white)}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;background:rgba(7,19,31,.5);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--ln);transition:background .3s}
+.nav.sc{background:rgba(7,19,31,.8)}
+.nav .w{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.03em}
+.brand b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 .82rem var(--serif);background:var(--bl);color:#fff}
+.brand small{font:400 .78rem 'Noto Serif JP',serif;color:var(--bl2)}
+.nl{display:flex;gap:30px;list-style:none}
+.nl a{position:relative;display:block;font-size:.9rem;color:var(--sv);padding:6px 0}
+.nl a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--bl2);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.nl a:hover::after{transform:none}
+.mb{display:none;width:44px;height:44px;position:relative}
+.mb i{position:absolute;left:10px;right:10px;height:1.5px;background:var(--ink);transition:.35s}
+.mb i:nth-child(1){top:17px}.mb i:nth-child(2){top:26px}
+.mb[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.mb[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+#mm{position:fixed;inset:0;z-index:90;background:var(--b0);display:flex;flex-direction:column;justify-content:center;padding:90px 9% 40px;visibility:hidden;clip-path:circle(0 at calc(100% - 38px) 32px);transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s .7s}
+#mm.open{visibility:visible;clip-path:circle(150% at calc(100% - 38px) 32px);transition:clip-path .7s cubic-bezier(.77,0,.18,1)}
+#mm a{display:block;font:500 clamp(2rem,9vw,3rem)/1.5 var(--serif);opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+#mm.open a{opacity:1;transform:none;transition-delay:calc(.25s + var(--i)*.06s)}
 
-/* Sections */
-section{padding:88px 0}
-section.alt{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{margin-bottom:44px}
-.sec-head .jp{color:var(--blue);font-size:.9rem;letter-spacing:.25em}
-.sec-head h2{color:var(--navy);font-size:1.8rem;font-weight:600;margin-top:4px;padding-bottom:14px;position:relative}
-.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:2px;background:var(--blue)}
+/* hero */
+.hero{padding:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:radial-gradient(ellipse at 72% 30%,var(--nv) 0%,transparent 60%),var(--b0)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.vj{position:absolute;right:1.5%;top:9%;writing-mode:vertical-rl;font-size:clamp(4rem,13vw,12rem);line-height:1;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(91,155,224,.32);pointer-events:none;z-index:1}
+.hero .w{position:relative;z-index:2;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding:110px 0 90px}
+.eb{font:400 .9rem 'Noto Serif JP',serif;letter-spacing:.35em;color:var(--bl2)}
+.nm{font:600 clamp(3rem,9.2vw,8.6rem)/1 var(--serif);letter-spacing:-.01em;margin:14px 0 22px}
+.nm .ln{display:block;overflow:hidden;padding:.12em .05em .08em;margin:-.12em -.05em -.08em}
+.nm .ln:nth-child(2){font-style:italic;font-weight:500;color:#8DB9EC}
+.nm .wd{display:inline-block;white-space:nowrap}
+.nm .ch{display:inline-block}
+.js .nm .ch{opacity:0;transform:translateY(110%) rotate(6deg);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s;transition-delay:calc(var(--i)*.045s)}
+.js .ready .nm .ch{opacity:1;transform:none}
+.js .hi{opacity:0;transform:translateY(22px);transition:opacity .9s var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.js .ready .hi{opacity:1;transform:none}
+.sub{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--sv);font-weight:500}
+.tg{color:var(--mu)}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:99px;font-weight:500;font-size:.92rem;border:1px solid var(--sv);transition:background .3s,color .3s,border-color .3s}
+.btn.p{background:var(--bl);border-color:var(--bl);color:#fff}
+.btn.p:hover{background:var(--bl2);border-color:var(--bl2);color:#04101c}
+.btn.g:hover{background:var(--ink);color:var(--b0)}
+.avw{display:grid;justify-self:center}
+.avw>*{grid-area:1/1}
+.av{position:relative;width:clamp(220px,24vw,320px);aspect-ratio:4/5;padding:3px;border-radius:999px 999px 28px 28px;background:conic-gradient(from var(--a),#2F6FB2,#5B9BE0,#C9D6E3,#0F2A44,#2F6FB2);animation:spin 8s linear infinite;align-self:center;justify-self:center}
+.av .im{position:relative;width:100%;height:100%;border-radius:inherit;overflow:hidden;background:var(--nv)}
+.av img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.av .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,42,68,.04) 40%,rgba(7,19,31,.2))}
+.rg{width:150%;max-width:none;justify-self:center;align-self:center;pointer-events:none}
+.r1{animation:rot 60s linear infinite}
+.r2{width:124%;animation:rot 90s linear infinite reverse}
+.rg text{font-family:'Be Vietnam Pro','Noto Serif JP',sans-serif;font-size:8px;letter-spacing:2px;fill:var(--mu)}
+.hk{position:absolute;left:-4%;bottom:8%;width:58px;height:58px;border:2px solid var(--bl2);border-radius:10px;display:grid;place-items:center;font-size:1.5rem;font-weight:600;color:var(--bl2);background:rgba(7,19,31,.75);transform:rotate(-8deg);z-index:3;align-self:end;justify-self:start}
+@keyframes spin{to{--a:360deg}}
+@keyframes rot{to{transform:rotate(360deg)}}
+.cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.3em;color:var(--mu)}
+.cue i{width:1px;height:44px;background:linear-gradient(var(--bl2),transparent);animation:dn 2s ease-in-out infinite}
+@keyframes dn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
-.about-grid p{color:var(--text)}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.info div{border:1px solid var(--line);background:var(--white);padding:16px 18px;border-radius:4px}
-.info small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
-.info strong{color:var(--navy);font-weight:500}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--ln);padding:16px 0;background:var(--b1);white-space:nowrap;user-select:none;-webkit-user-select:none}
+.mq .tr{display:inline-flex;animation:mq 45s linear infinite}
+.mq.rv2 .tr{animation-direction:reverse}
+.mq span{font:italic 500 clamp(1.6rem,4vw,3rem)/1.2 var(--serif);padding-right:.6em;color:var(--sv)}
+.mq span::after{content:"✦";font-size:.45em;margin-left:.7em;color:var(--bl2);vertical-align:middle}
+.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--bl2)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-.cards{display:grid;gap:24px}
-.cards.two{grid-template-columns:repeat(2,1fr)}
-.cards.three{grid-template-columns:repeat(3,1fr)}
-.card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;transition:.25s}
-.card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,42,68,.08)}
-.card h3{color:var(--navy);font-size:1.15rem;font-weight:600}
-.card h3 .jp{color:var(--blue);font-weight:400;font-size:.95rem;margin-left:4px}
-.card .meta{color:var(--muted);font-size:.86rem;margin:6px 0 14px}
-.card p{font-size:.95rem;flex:1}
-.card .btn{margin-top:20px;align-self:flex-start;padding:8px 18px;font-size:.88rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{border:1px solid var(--blue);color:var(--blue);padding:3px 14px;border-radius:99px;font-size:.82rem}
-.card.placeholder{border-style:dashed;background:transparent}
-.card.placeholder:hover{transform:none;box-shadow:none;border-color:var(--line)}
-.num{font-family:'Noto Serif JP',serif;color:var(--blue);font-size:.85rem;margin-bottom:10px;letter-spacing:.15em}
+/* headings + reveal */
+.sh{margin-bottom:clamp(32px,5vw,60px)}
+.sh .jp{display:block;color:var(--bl2);font-size:.85rem;letter-spacing:.35em}
+.sh h2,.hj{font:500 clamp(2.4rem,6.5vw,5rem)/1.1 var(--serif);margin-top:6px}
+.mk{display:block;overflow:hidden;padding-bottom:.14em}
+.js .mk>span{display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.js .sh.in .mk>span{transform:none}
+.ln2{display:block;height:1px;width:0;margin-top:16px;background:linear-gradient(90deg,var(--bl2),transparent);transition:width 1.2s .3s}
+.sh.in .ln2{width:140px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--d,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
 
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.skill{border-top:2px solid var(--navy);padding:18px 0 0}
-.skill .jp{color:var(--blue);font-size:.85rem}
-.skill h3{color:var(--navy);font-size:1.02rem;font-weight:600;margin-top:2px}
+/* about */
+.ab{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,70px);align-items:start}
+.ab p{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--sv);max-width:62ch}
+.ab p+p{margin-top:14px;color:var(--mu)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info div{padding:16px 18px;border:1px solid var(--ln);border-radius:14px;background:rgba(15,42,68,.35)}
+.info .s2{grid-column:span 2}
+.info small{display:block;color:var(--mu);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.info strong{font-weight:500;font-size:.95rem}
+.tl{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:clamp(48px,7vw,90px);position:relative}
+.tl::before,.tl::after{content:"";position:absolute;top:7px;left:0;right:0;height:1px;background:var(--ln)}
+.tl::after{background:linear-gradient(90deg,var(--bl2),var(--sv))}
+.js .tl::after{transform:scaleX(0);transform-origin:left;transition:transform 1.6s .2s}
+.js .tl.in::after{transform:none}
+.tl li{position:relative;padding-top:34px}
+.tl li::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--b0);border:2px solid var(--bl2);z-index:1}
+.tl b{display:block;font:500 1.9rem/1.2 var(--serif);color:var(--sv)}
+.tl span{color:var(--mu);font-size:.92rem}
+.st{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,90px);border-top:1px solid var(--ln)}
+.st div{padding:28px 16px 4px 0}
+.st b{display:block;font:500 clamp(2.8rem,7vw,5.5rem)/1.05 var(--serif);background:linear-gradient(180deg,#fff,var(--bl2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st span{color:var(--mu);font-size:.9rem}
 
-.contact-box{border:1px solid var(--line);background:var(--white);border-radius:6px;padding:36px;display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap}
-.contact-box p{margin-bottom:4px}
-.contact-box .lbl{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+/* projects bento */
+#projects{background:var(--b1)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.flt button{padding:8px 20px;border:1px solid var(--ln);border-radius:99px;font-size:.88rem;color:var(--sv);transition:.3s}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--b0);border-color:var(--ink)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;grid-auto-rows:minmax(250px,auto);gap:16px}
+.bento.fl{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.bento.fl .b{grid-column:auto!important;grid-row:auto!important}
+.b{position:relative;display:flex;flex-direction:column;padding:26px;border-radius:22px;border:1px solid var(--ln);background:linear-gradient(160deg,rgba(15,42,68,.8),rgba(7,19,31,.8));overflow:hidden;transition:opacity .3s,scale .3s,border-color .3s}
+.b[hidden]{display:none}
+.b.out{opacity:0;scale:.92}
+.b>*{position:relative;z-index:1}
+.b1{grid-column:span 2;grid-row:span 2;background:radial-gradient(circle at 85% 8%,rgba(47,111,178,.38),transparent 55%),linear-gradient(160deg,rgba(15,42,68,.9),rgba(7,19,31,.9))}
+.b6{grid-column:span 4;border-style:dashed;background:transparent}
+.b>.big{position:absolute;z-index:0;right:-2%;top:0;font:600 clamp(9rem,20vw,17rem)/1 'Noto Serif JP',serif;color:transparent;-webkit-text-stroke:1px rgba(91,155,224,.28);pointer-events:none}
+.lb{align-self:flex-start;margin-bottom:auto;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--bl2);border:1px solid rgba(91,155,224,.45);padding:4px 12px;border-radius:99px}
+.b h3{font:500 clamp(1.5rem,2.4vw,2rem)/1.15 var(--serif);margin-top:30px}
+.b1 h3{font-size:clamp(2.2rem,4.5vw,3.6rem)}
+.b h3 .jp{color:var(--bl2);font-size:.8em;margin-left:.25em}
+.b .mt{color:var(--sv);font-size:.85rem;margin-top:8px}
+.b p{color:var(--mu);font-size:.92rem;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border:1px solid var(--ln);padding:3px 14px;border-radius:99px;font-size:.8rem;color:var(--sv)}
+.lk{margin-top:18px;align-self:flex-start;font-size:.88rem;color:var(--ink);border-bottom:1px solid var(--bl2);padding-bottom:2px;transition:color .3s}
+.lk:hover{color:var(--bl2)}
+.gb{position:relative}
+.gb::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),#2F6FB2,#5B9BE0,#C9D6E3,#0F2A44,#2F6FB2);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;animation:spin 6s linear infinite;pointer-events:none;z-index:2}
+.gb:hover::before,.gb.on::before{opacity:1}
 
-footer{background:var(--navy);color:#c9d3df;padding:36px 0;font-size:.88rem}
-footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer .jp{color:#fff}
+/* web */
+.pvs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pv{padding:12px 12px 22px;border-radius:16px;border:1px solid var(--ln);background:var(--b1);cursor:pointer;transition:transform .2s ease-out}
+.chr{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#12263b;border-radius:10px 10px 0 0}
+.chr i{width:9px;height:9px;border-radius:50%;background:var(--bl)}
+.chr i:nth-child(2){background:var(--bl2)}.chr i:nth-child(3){background:var(--sv)}
+.chr span{margin-left:8px;flex:1;min-width:0;font-size:.72rem;color:var(--mu);background:var(--b0);border-radius:99px;padding:2px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff;border-radius:0 0 10px 10px}
+.shot iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform:scale(var(--s,.25));transform-origin:0 0;pointer-events:none}
+.pv h3{font:500 1.6rem/1.2 var(--serif);margin-top:18px;padding:0 6px}
+.pv h3 .jp{color:var(--bl2);font-size:.8em}
+.pv p{color:var(--mu);font-size:.9rem;padding:0 6px;margin-top:4px}
+.gal{margin-top:clamp(48px,7vw,90px);scroll-margin-top:80px}
+.gl{font:500 clamp(1.7rem,3.2vw,2.5rem)/1.2 var(--serif);margin-bottom:18px}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.tabs,.devs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button,.devs button{padding:9px 18px;border-radius:99px;border:1px solid var(--ln);font-size:.86rem;color:var(--sv);transition:.3s}
+.tabs button[aria-selected=true],.devs button[aria-pressed=true]{background:var(--bl);border-color:var(--bl);color:#fff}
+.open{font-size:.86rem;border-bottom:1px solid var(--bl2);padding-bottom:2px}
+.win{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--b1);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.win .chr{border-radius:0;padding:12px 16px}
+.stage{height:80vh;min-height:480px;display:flex;justify-content:center;padding:0;transition:padding .5s;background:repeating-linear-gradient(45deg,#0B1C2E 0 12px,#0D2033 12px 24px)}
+.vp{width:100%;max-width:100%;height:100%;background:#fff;overflow:hidden;transition:width .55s cubic-bezier(.4,0,.2,1),border-radius .55s,box-shadow .55s}
+.vp iframe{display:block;width:100%;height:100%;border:0;opacity:1;transition:opacity .22s}
+.vp iframe.f{opacity:0}
+.stage.t,.stage.m{padding:22px 0}
+.stage.t .vp{width:768px;border-radius:14px;box-shadow:0 0 0 6px #1b3550}
+.stage.m .vp{width:390px;border-radius:34px;box-shadow:0 0 0 10px #1b3550,0 0 0 11px var(--bl)}
 
-/* Reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+/* content (light) */
+.lt{background:#F5F7FA;color:#0F2A44}
+.lt .sh .jp{color:var(--bl)}
+.ct2{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.ct2 p{max-width:56ch;font-size:clamp(1rem,1.5vw,1.15rem);color:#33445a}
+.ct2 .chips span{border-color:rgba(15,42,68,.28);color:#0F2A44}
+.ct2 .btn{margin-top:26px}
+.yr{text-align:center}
+.yr b{display:block;font:600 clamp(5rem,15vw,10rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1.5px var(--bl)}
+.yr span{color:#33445a;font-size:.9rem}
 
-@media (max-width:860px){
-  .cards.three,.skills{grid-template-columns:repeat(2,1fr)}
-  .about-grid{grid-template-columns:1fr;gap:32px}
-}
-@media (max-width:640px){
-  .menu-btn{display:block}
-  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--white);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 4%}
-  .nav ul.open{display:flex}
-  .nav ul a{display:block;padding:12px 0}
-  .hero{padding:56px 0}
-  .hero .container{grid-template-columns:1fr;gap:28px;text-align:center;justify-items:center}
-  .hero .actions{justify-content:center}
-  .avatar{width:140px;height:140px;font-size:2.4rem}
-  section{padding:60px 0}
-  .cards.two,.cards.three,.skills,.info{grid-template-columns:1fr}
-  .contact-box{padding:26px}
-}
+/* skills */
+#skills{background:var(--b1)}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.sk div{position:relative;border-top:1px solid var(--ln);padding-top:22px}
+.sk div::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--bl2);transition:width .6s}
+.sk div:hover::before{width:100%}
+.sk .jp{color:var(--bl2);font-size:.85rem}
+.sk h3{font:500 1.7rem/1.2 var(--serif);margin-top:6px}
+
+/* footer */
+footer{position:relative;padding:clamp(80px,12vw,150px) 0 28px;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 0,var(--nv),transparent 65%),var(--b0)}
+footer .sh{margin-bottom:24px}
+.hj{font-family:'Noto Serif JP',serif;font-weight:500;font-size:clamp(1.7rem,8.4vw,7.5rem);letter-spacing:.04em;margin:0}
+.hj span{background:linear-gradient(90deg,#fff,var(--sv),var(--bl2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.em small{display:block;color:var(--mu);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-top:26px}
+.mgw{width:fit-content;margin:40px auto 0}
+.mg{display:grid;place-items:center;width:clamp(140px,16vw,190px);aspect-ratio:1;padding:16px;border-radius:50%;background:var(--bl);color:#fff;font-weight:500;font-size:.9rem;line-height:1.4;transition:background .3s,color .3s,transform .25s ease-out}
+.mg:hover{background:var(--bl2);color:#04101c}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:80px;padding-top:22px;border-top:1px solid var(--ln);color:var(--mu);font-size:.85rem;text-align:left}
+
+/* responsive */
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.b1{grid-row:span 1}.b6{grid-column:span 2}.ab{grid-template-columns:1fr}.st,.sk{grid-template-columns:repeat(2,1fr)}.ct2{grid-template-columns:1fr}}
+@media(max-width:900px){.nl{display:none}.mb{display:block}.hero .w{grid-template-columns:1fr;gap:28px;padding:96px 0 70px}.avw{order:-1}.av{width:clamp(170px,44vw,240px)}.cue{display:none}.vj{opacity:.55}}
+@media(min-width:901px){#mm{display:none}}
+@media(max-width:767px){.devs{display:none}.stage{height:70vh;min-height:0;padding:0!important}.stage .vp{width:100%!important;border-radius:0!important;box-shadow:none!important}.pvs{grid-template-columns:1fr}}
+@media(max-width:640px){.bento{grid-template-columns:1fr}.b1,.b6{grid-column:auto}.tl{grid-template-columns:1fr;gap:26px}.tl::before{top:0;bottom:0;left:7px;right:auto;width:1px;height:auto}.js .tl::after{display:none}.tl li{padding:0 0 0 38px}.tl li::before{top:4px}.info{grid-template-columns:1fr}.info .s2{grid-column:auto}.sk{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .rv,.js .hi,.js .nm .ch{opacity:1;transform:none}.js .mk>span{transform:none}.js .tl::after{transform:none}.ln2{width:140px}#cv,#ld,#cd,#cr{display:none!important}}
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="container">
-    <a href="#top" class="brand">Thùy Phương<span>プロフィール</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false">Menu</button>
-    <nav>
-      <ul id="menu">
+<div id="pg" aria-hidden="true"></div>
+<div id="ld" aria-hidden="true">
+  <svg viewBox="0 0 110 90"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FB2"/><stop offset="1" stop-color="#C9D6E3"/></linearGradient></defs>
+    <path pathLength="1" stroke="url(#lg)" d="M10 15H50M30 15V75"/><path pathLength="1" stroke="url(#lg)" d="M62 75V15H82Q98 15 98 32Q98 49 82 49H62"/></svg>
+</div>
+<div id="cd" class="hid" aria-hidden="true"></div><div id="cr" class="hid" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="w">
+    <a href="#top" class="brand"><b>TP</b>Thùy Phương<small>プロフィール</small></a>
+    <nav aria-label="Điều hướng chính">
+      <ul class="nl">
         <li><a href="#about">Giới thiệu</a></li>
         <li><a href="#projects">Dự án</a></li>
         <li><a href="#web">Thiết kế web</a></li>
@@ -136,161 +268,478 @@ footer .jp{color:#fff}
         <li><a href="#contact">Liên hệ</a></li>
       </ul>
     </nav>
+    <button class="mb" id="mb" aria-label="Mở menu" aria-expanded="false" aria-controls="mm"><i></i><i></i></button>
   </div>
 </header>
+<div id="mm" aria-hidden="true"></div>
 
 <main id="top">
-  <section class="hero">
-    <div class="container">
-      <!-- Thay khung placeholder "TP" bên dưới bằng ảnh thật sau: <img src="assets/avatar.jpg" alt="Nguyễn Vũ Thùy Phương"> -->
-      <div class="avatar" aria-label="Ảnh đại diện (placeholder)">TP</div>
+  <section class="hero" id="hero">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="vj jp" data-par="-.1" aria-hidden="true">日本学</div>
+    <div class="w">
       <div>
-        <p class="eyebrow">ポートフォリオ</p>
-        <h1>Nguyễn Vũ Thùy Phương</h1>
-        <p class="tag">Nhật Bản học · Thiết kế web · Sáng tạo nội dung</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">Xem dự án</a>
-          <a class="btn btn-ghost" href="#contact">Liên hệ</a>
+        <p class="eb hi" style="--d:.1s">ポートフォリオ</p>
+        <h1 class="nm" id="nm" aria-label="Nguyễn Vũ Thùy Phương"><span class="ln">Nguyễn Vũ</span><span class="ln">Thùy Phương</span></h1>
+        <p class="sub hi" style="--d:.9s">Sinh viên Nhật Bản học · USSH – VNU-HCM</p>
+        <p class="tg hi" style="--d:1s">Nhật Bản học · Thiết kế web · Sáng tạo nội dung</p>
+        <div class="acts hi" style="--d:1.1s">
+          <a class="btn p" href="#projects">Xem dự án</a>
+          <a class="btn g" href="#contact">Liên hệ</a>
         </div>
       </div>
+      <div class="avw" data-par="-.05">
+        <svg class="rg r1" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="tp" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs><text><textPath href="#tp" textLength="535" lengthAdjust="spacing">日本学 · NHẬT BẢN HỌC · USSH – VNU-HCM · 日本学 · NHẬT BẢN HỌC · USSH – VNU-HCM · </textPath></text></svg>
+        <svg class="rg r2" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F6FB2"/><stop offset="1" stop-color="#C9D6E3"/></linearGradient></defs><circle cx="100" cy="100" r="94" fill="none" stroke="url(#eg)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="500 91"/></svg>
+        <div class="av hi" style="--d:.5s"><div class="im"><img src="assets/avatar.webp" alt="Nguyễn Vũ Thùy Phương" decoding="async" fetchpriority="high"></div></div>
+        <div class="hk jp" aria-hidden="true">学</div>
+      </div>
     </div>
+    <div class="cue" aria-hidden="true">CUỘN<i></i></div>
   </section>
+
+  <div class="mq" aria-hidden="true"><div class="tr"><span>日本学</span><span>Web Design</span><span>Content Creator</span><span>赤い絆</span><span>青喫茶</span><span>Sora Nihongo</span><span>秋の月</span><span>USSH – VNU-HCM</span></div></div>
 
   <section id="about">
-    <div class="container">
-      <div class="sec-head reveal"><div class="jp">自己紹介</div><h2>Giới thiệu</h2></div>
-      <div class="about-grid">
-        <div class="reveal">
-          <p>Xin chào, mình là Thùy Phương, sinh viên ngành Nhật Bản học thuộc Khoa Đông Phương học. Mình sống tại TP.HCM, quê ở Biên Hòa. Bên cạnh việc học ngôn ngữ và văn hóa Nhật Bản, mình sáng tạo nội dung số trên Facebook với khoảng 3,2K người theo dõi và thiết kế web để kể những câu chuyện văn hóa theo cách rõ ràng, tinh tế.</p>
+    <div class="orb" data-par=".08" style="right:-12%;top:-8%"></div>
+    <div class="w">
+      <div class="sh"><span class="jp">自己紹介</span><h2 class="mk"><span>Giới thiệu</span></h2><i class="ln2"></i></div>
+      <div class="ab">
+        <div class="rv">
+          <p>Xin chào, mình là Thùy Phương, sinh viên ngành Nhật Bản học thuộc Khoa Đông Phương học. Mình sống tại TP.HCM, quê ở Biên Hòa. Bên cạnh việc học ngôn ngữ và văn hóa Nhật Bản, mình sáng tạo nội dung số trên Facebook và thiết kế web để kể những câu chuyện văn hóa theo cách rõ ràng, tinh tế.</p>
+          <p>Mình nhập học năm 2024 tại USSH – VNU-HCM và hiện là sinh viên năm 2.</p>
         </div>
-        <div class="info reveal">
-          <div><small>Ngành</small><strong>Nhật Bản học</strong></div>
-          <div><small>Trường</small><strong>[đang cập nhật]</strong></div>
-          <div><small>Tiếng Nhật JLPT</small><strong>[đang cập nhật]</strong></div>
+        <div class="info rv" style="--d:.15s">
+          <div class="s2"><small>Trường</small><strong>Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQG TP.HCM (USSH, VNU-HCM)</strong></div>
+          <div><small>Ngành</small><strong>Nhật Bản học · Khoa Đông Phương học</strong></div>
+          <div><small>Năm học</small><strong>Năm 2 (khóa 2024)</strong></div>
+          <div><small>Quê</small><strong>Biên Hòa</strong></div>
           <div><small>Nơi sống</small><strong>TP.HCM</strong></div>
+          <div class="s2"><small>Tiếng Nhật JLPT</small><strong>[đang cập nhật]</strong></div>
         </div>
+      </div>
+      <ol class="tl rv">
+        <li><b>2020</b><span>Bắt đầu sáng tạo nội dung</span></li>
+        <li><b>2024</b><span>Nhập học Nhật Bản học tại USSH</span></li>
+        <li><b>2026</b><span>Dự án cộng đồng Akai Kizuna</span></li>
+        <li><b>Hiện tại</b><span>Thiết kế web &amp; nội dung</span></li>
+      </ol>
+      <div class="st rv">
+        <div><b data-count="3">3</b><span>demo web</span></div>
+        <div><b data-count="1">1</b><span>dự án cộng đồng</span></div>
+        <div><b data-count="2">2</b><span>ngôn ngữ (Việt – Nhật)</span></div>
+        <div><b data-count="2024">2024</b><span>năm nhập học USSH</span></div>
       </div>
     </div>
   </section>
 
-  <section id="projects" class="alt">
-    <div class="container">
-      <div class="sec-head reveal"><div class="jp">プロジェクト</div><h2>Dự án</h2></div>
-      <div class="cards two">
-        <article class="card reveal">
-          <div class="num">01</div>
+  <section id="projects">
+    <div class="orb" data-par="-.08" style="left:-15%;bottom:-10%"></div>
+    <div class="w">
+      <div class="sh"><span class="jp">プロジェクト</span><h2 class="mk"><span>Dự án</span></h2><i class="ln2"></i></div>
+      <div class="flt rv" role="group" aria-label="Lọc dự án">
+        <button data-f="all" aria-pressed="true">Tất cả</button>
+        <button data-f="community" aria-pressed="false">Cộng đồng</button>
+        <button data-f="web" aria-pressed="false">Thiết kế web</button>
+        <button data-f="content" aria-pressed="false">Nội dung</button>
+      </div>
+      <div class="bento rv">
+        <article class="b b1 gb on" data-cat="community">
+          <span class="big" aria-hidden="true">絆</span>
+          <span class="lb">Dự án cộng đồng · 2026</span>
           <h3>Akai Kizuna <span class="jp">(赤い絆)</span></h3>
-          <p class="meta">Tháng 3/2026 · Khoa Đông Phương học – Nhật Bản học</p>
+          <p class="mt">Tháng 3/2026 · Khoa Đông Phương học – Nhật Bản học</p>
           <p>Dự án cộng đồng thuộc môn Kỹ năng công dân toàn cầu.</p>
-          <div class="chips"><span class="chip">Cổ điển</span><span class="chip">Tôn trọng</span><span class="chip">Chung tay</span></div>
+          <div class="chips"><span>Cổ điển</span><span>Tôn trọng</span><span>Chung tay</span></div>
         </article>
-        <article class="card placeholder reveal">
-          <div class="num">02</div>
+        <article class="b gb" data-cat="web">
+          <span class="lb">Dự án thiết kế cá nhân · Concept</span>
+          <h3>Aoi Kissa <span class="jp">青喫茶</span></h3>
+          <p>Thử nghiệm phong cách wabi-sabi cho thương hiệu F&amp;B.</p>
+          <button class="lk" data-demo="0">Xem trong phòng demo →</button>
+        </article>
+        <article class="b gb" data-cat="web">
+          <span class="lb">Dự án thiết kế cá nhân · Concept</span>
+          <h3>Sora Nihongo</h3>
+          <p>Thiết kế giao diện rõ ràng, dễ đăng ký cho trung tâm đào tạo tiếng Nhật.</p>
+          <button class="lk" data-demo="1">Xem trong phòng demo →</button>
+        </article>
+        <article class="b gb" data-cat="web">
+          <span class="lb">Dự án thiết kế cá nhân · Concept</span>
+          <h3>Hội Trăng Thu <span class="jp">秋の月</span></h3>
+          <p>Truyền tải lịch trình và thông tin sự kiện văn hóa Nhật Bản một cách mạch lạc.</p>
+          <button class="lk" data-demo="2">Xem trong phòng demo →</button>
+        </article>
+        <article class="b gb" data-cat="content">
+          <span class="lb">Kênh cá nhân</span>
+          <h3>Sáng tạo nội dung</h3>
+          <p>Chia sẻ nội dung số trên Facebook xoay quanh văn hóa, học tập và những điều mình quan tâm.</p>
+          <a class="lk" href="https://www.facebook.com/thuyphuong.nguyenvu.902" target="_blank" rel="noopener">Xem trên Facebook ↗</a>
+        </article>
+        <article class="b b6" data-cat="x">
+          <span class="lb">Đang thực hiện</span>
           <h3>Dự án tiếp theo</h3>
-          <p class="meta">[đang cập nhật]</p>
-          <p>[đang cập nhật]</p>
+          <p>Dự án tiếp theo đang được ấp ủ… [đang cập nhật]</p>
         </article>
       </div>
     </div>
   </section>
 
   <section id="web">
-    <div class="container">
-      <div class="sec-head reveal"><div class="jp">ウェブデザイン</div><h2>Thiết kế web</h2></div>
-      <div class="cards three">
-        <article class="card reveal">
-          <h3>Quán cà phê Nhật</h3>
-          <p class="meta">Demo giao diện</p>
+    <div class="w">
+      <div class="sh"><span class="jp">ウェブデザイン</span><h2 class="mk"><span>Thiết kế web</span></h2><i class="ln2"></i></div>
+      <div class="pvs rv">
+        <div class="pv gb" role="button" tabindex="0" data-demo="0" aria-label="Xem demo Aoi Kissa trong phòng demo">
+          <div class="chr"><i></i><i></i><i></i><span>demos/cafe-nhat.html</span></div>
+          <div class="shot"><iframe src="demos/cafe-nhat.html" title="Xem trước Aoi Kissa" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <h3>Aoi Kissa <span class="jp">青喫茶</span></h3>
           <p>Trang giới thiệu quán cà phê phong cách Nhật với thực đơn và không gian tối giản.</p>
-          <a class="btn btn-ghost" href="demos/cafe-nhat.html">Xem demo</a>
-        </article>
-        <article class="card reveal">
-          <h3>Trung tâm tiếng Nhật</h3>
-          <p class="meta">Demo giao diện</p>
+        </div>
+        <div class="pv gb" role="button" tabindex="0" data-demo="1" aria-label="Xem demo Sora Nihongo trong phòng demo">
+          <div class="chr"><i></i><i></i><i></i><span>demos/trung-tam-tieng-nhat.html</span></div>
+          <div class="shot"><iframe src="demos/trung-tam-tieng-nhat.html" title="Xem trước Sora Nihongo" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <h3>Sora Nihongo</h3>
           <p>Trang giới thiệu khóa học và thông tin đăng ký cho trung tâm đào tạo tiếng Nhật.</p>
-          <a class="btn btn-ghost" href="demos/trung-tam-tieng-nhat.html">Xem demo</a>
-        </article>
-        <article class="card reveal">
-          <h3>Sự kiện văn hóa</h3>
-          <p class="meta">Demo giao diện</p>
+        </div>
+        <div class="pv gb" role="button" tabindex="0" data-demo="2" aria-label="Xem demo Hội Trăng Thu trong phòng demo">
+          <div class="chr"><i></i><i></i><i></i><span>demos/su-kien-van-hoa.html</span></div>
+          <div class="shot"><iframe src="demos/su-kien-van-hoa.html" title="Xem trước Hội Trăng Thu" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <h3>Hội Trăng Thu <span class="jp">秋の月</span></h3>
           <p>Trang sự kiện văn hóa Nhật Bản với lịch trình và thông tin tham dự rõ ràng.</p>
-          <a class="btn btn-ghost" href="demos/su-kien-van-hoa.html">Xem demo</a>
-        </article>
+        </div>
+      </div>
+
+      <div class="gal rv" id="gallery">
+        <h3 class="gl">Phòng trưng bày demo</h3>
+        <div class="gbar">
+          <div class="tabs" role="tablist" aria-label="Chọn demo">
+            <button role="tab" id="tb0" aria-selected="true" aria-controls="vp" data-tab="0" aria-label="Demo Aoi Kissa">Aoi Kissa</button>
+            <button role="tab" id="tb1" aria-selected="false" aria-controls="vp" data-tab="1" tabindex="-1" aria-label="Demo Sora Nihongo">Sora Nihongo</button>
+            <button role="tab" id="tb2" aria-selected="false" aria-controls="vp" data-tab="2" tabindex="-1" aria-label="Demo Hội Trăng Thu">Hội Trăng Thu</button>
+          </div>
+          <div class="devs" role="group" aria-label="Khổ thiết bị">
+            <button data-d="d" aria-pressed="true" aria-label="Xem ở khổ máy tính">Máy tính</button>
+            <button data-d="t" aria-pressed="false" aria-label="Xem ở khổ máy tính bảng">Máy tính bảng</button>
+            <button data-d="m" aria-pressed="false" aria-label="Xem ở khổ điện thoại">Điện thoại</button>
+          </div>
+          <a class="open" id="open" href="demos/cafe-nhat.html" target="_blank" rel="noopener" aria-label="Mở demo toàn màn hình ở tab mới">Mở toàn màn hình ↗</a>
+        </div>
+        <div class="win">
+          <div class="chr"><i></i><i></i><i></i><span id="url">demos/cafe-nhat.html</span></div>
+          <div class="stage" id="stage"><div class="vp" id="vp" role="tabpanel" aria-labelledby="tb0"><iframe id="ifr" src="demos/cafe-nhat.html" title="Demo Aoi Kissa 青喫茶" loading="lazy"></iframe></div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="content" class="alt">
-    <div class="container">
-      <div class="sec-head reveal"><div class="jp">コンテンツ</div><h2>Sáng tạo nội dung</h2></div>
-      <div class="reveal">
-        <p style="max-width:640px">Mình chia sẻ nội dung số trên Facebook, cộng đồng hiện có khoảng 3,2K người theo dõi, xoay quanh văn hóa, học tập và những điều mình quan tâm.</p>
-        <p style="margin-top:24px"><a class="btn btn-primary" href="https://www.facebook.com/thuyphuong.nguyenvu.902" target="_blank" rel="noopener">Xem trên Facebook</a></p>
+  <div class="mq rv2" aria-hidden="true"><div class="tr"><span>赤い絆</span><span>Content Creator</span><span>日本学</span><span>Web Design</span><span>秋の月</span><span>Sora Nihongo</span><span>青喫茶</span><span>Thùy Phương</span></div></div>
+
+  <section id="content" class="lt">
+    <div class="w">
+      <div class="sh"><span class="jp">コンテンツ</span><h2 class="mk"><span>Sáng tạo nội dung</span></h2><i class="ln2"></i></div>
+      <div class="ct2">
+        <div class="rv">
+          <p>Mình chia sẻ nội dung số trên Facebook, xoay quanh văn hóa, học tập và những điều mình quan tâm.</p>
+          <div class="chips"><span>Văn hóa</span><span>Học tập</span><span>Điều mình quan tâm</span></div>
+          <a class="btn p" href="https://www.facebook.com/thuyphuong.nguyenvu.902" target="_blank" rel="noopener">Xem trên Facebook ↗</a>
+        </div>
+        <div class="yr rv" style="--d:.15s" aria-hidden="true"><b>2020</b><span>bắt đầu sáng tạo nội dung</span></div>
       </div>
     </div>
   </section>
 
   <section id="skills">
-    <div class="container">
-      <div class="sec-head reveal"><div class="jp">スキル</div><h2>Kỹ năng</h2></div>
-      <div class="skills">
-        <div class="skill reveal"><div class="jp">日本語</div><h3>Tiếng Nhật</h3></div>
-        <div class="skill reveal"><div class="jp">デザイン</div><h3>Thiết kế UI/web</h3></div>
-        <div class="skill reveal"><div class="jp">執筆</div><h3>Viết nội dung</h3></div>
-        <div class="skill reveal"><div class="jp">異文化</div><h3>Giao tiếp liên văn hóa</h3></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="alt">
-    <div class="container">
-      <div class="sec-head reveal"><div class="jp">お問い合わせ</div><h2>Liên hệ</h2></div>
-      <div class="contact-box reveal">
-        <div>
-          <p class="lbl">Email</p>
-          <p><strong>[đang cập nhật]</strong></p>
-        </div>
-        <a class="btn btn-primary" href="https://www.facebook.com/thuyphuong.nguyenvu.902" target="_blank" rel="noopener">Nhắn tin qua Facebook</a>
+    <div class="w">
+      <div class="sh"><span class="jp">スキル</span><h2 class="mk"><span>Kỹ năng</span></h2><i class="ln2"></i></div>
+      <div class="sk">
+        <div class="rv"><span class="jp">日本語</span><h3>Tiếng Nhật</h3></div>
+        <div class="rv" style="--d:.1s"><span class="jp">デザイン</span><h3>Thiết kế UI/web</h3></div>
+        <div class="rv" style="--d:.2s"><span class="jp">執筆</span><h3>Viết nội dung</h3></div>
+        <div class="rv" style="--d:.3s"><span class="jp">異文化</span><h3>Giao tiếp liên văn hóa</h3></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="container">
-    <span>© <span id="year">2026</span> Nguyễn Vũ Thùy Phương</span>
-    <span class="jp">ありがとうございました</span>
+<footer id="contact">
+  <div class="w">
+    <div class="sh"><span class="jp">お問い合わせ</span><h2 class="mk"><span>Liên hệ</span></h2></div>
+    <div class="sh"><p class="hj mk"><span>よろしくお願いします</span></p></div>
+    <p class="em rv"><small>Email</small><strong>[đang cập nhật]</strong></p>
+    <div class="mgw rv"><a class="mg" href="https://www.facebook.com/thuyphuong.nguyenvu.902" target="_blank" rel="noopener" aria-label="Nhắn tin qua Facebook (mở tab mới)">Nhắn tin qua Facebook ↗</a></div>
+    <div class="fb"><span>© <span id="yr">2026</span> Nguyễn Vũ Thùy Phương</span><span>Nhật Bản học · Thiết kế web · Sáng tạo nội dung</span></div>
   </div>
 </footer>
 
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const body=document.body,root=document.documentElement;
 
-const menuBtn = document.getElementById('menuBtn');
-const menu = document.getElementById('menu');
-menuBtn.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open);
+/* tách chữ cho tên ở hero */
+let ci=0;
+$$('#nm .ln').forEach(l=>{
+  const words=l.textContent.trim().normalize('NFC').split(/\s+/);
+  l.textContent='';
+  words.forEach((w,wi)=>{
+    const s=document.createElement('span');
+    s.className='wd';s.setAttribute('aria-hidden','true');
+    [...w].forEach(c=>{
+      const k=document.createElement('span');
+      k.className='ch';k.textContent=c;k.style.setProperty('--i',ci++);
+      s.appendChild(k);
+    });
+    l.appendChild(s);
+    if(wi<words.length-1)l.appendChild(document.createTextNode(' '));
+  });
 });
-menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  menu.classList.remove('open');
-  menuBtn.setAttribute('aria-expanded', 'false');
+
+/* marquee: nhân đôi nội dung để chạy liền mạch */
+$$('.mq .tr').forEach(t=>{t.innerHTML+=t.innerHTML});
+
+/* loader */
+const ld=$('#ld');let started=false;
+const start=()=>{
+  if(started)return;started=true;
+  ld.classList.add('out');body.classList.add('ready');
+  setTimeout(()=>{ld.style.display='none'},600);
+};
+if(rm)start();
+else{
+  addEventListener('load',()=>setTimeout(start,700));
+  setTimeout(start,1500);
+}
+
+/* cuộn: thanh tiến trình, nav, parallax */
+const pg=$('#pg'),nav=$('#nav'),pars=$$('[data-par]');
+let tick=false;
+const onScroll=()=>{
+  if(tick)return;tick=true;
+  requestAnimationFrame(()=>{
+    tick=false;
+    const y=scrollY,max=root.scrollHeight-innerHeight;
+    pg.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+    nav.classList.toggle('sc',y>20);
+    if(!rm)pars.forEach(e=>{
+      const r=e.parentElement.getBoundingClientRect();
+      if(r.bottom<-200||r.top>innerHeight+200)return;
+      e.style.transform='translate3d(0,'+((r.top+r.height/2-innerHeight/2)*parseFloat(e.dataset.par)).toFixed(1)+'px,0)';
+    });
+  });
+};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+
+/* menu mobile */
+const mb=$('#mb'),mm=$('#mm');
+mm.style.borderBottom='0';
+$$('.nl a').forEach((a,i)=>{
+  const l=document.createElement('a');
+  l.href=a.getAttribute('href');l.textContent=a.textContent;l.style.setProperty('--i',i);
+  mm.appendChild(l);
+});
+const setMenu=o=>{
+  mm.classList.toggle('open',o);
+  mb.setAttribute('aria-expanded',String(o));
+  mb.setAttribute('aria-label',o?'Đóng menu':'Mở menu');
+  mm.setAttribute('aria-hidden',String(!o));
+  body.classList.toggle('lock',o);
+};
+mb.addEventListener('click',()=>setMenu(!mm.classList.contains('open')));
+mm.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&mm.classList.contains('open')){setMenu(false);mb.focus()}
+});
+matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+
+/* con trỏ tuỳ chỉnh */
+if(fine&&!rm){
+  const cd=$('#cd'),cr=$('#cr');
+  root.classList.add('cur');
+  let x=0,y=0,rx=0,ry=0,run=false;
+  const loop=()=>{
+    rx+=(x-rx)*.18;ry+=(y-ry)*.18;
+    cr.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px)';
+    requestAnimationFrame(loop);
+  };
+  addEventListener('pointermove',e=>{
+    x=e.clientX;y=e.clientY;
+    cd.classList.remove('hid');cr.classList.remove('hid');
+    cd.style.transform='translate('+x+'px,'+y+'px)';
+    if(!run){run=true;rx=x;ry=y;loop()}
+  });
+  document.addEventListener('pointerover',e=>{
+    cr.classList.toggle('hv',!!e.target.closest('a,button,[role=button]'));
+  });
+  root.addEventListener('mouseleave',()=>{cd.classList.add('hid');cr.classList.add('hid')});
+}
+
+/* canvas hero */
+const cv=$('#cv'),hero=$('#hero');
+if(!rm&&cv.getContext){
+  const c=cv.getContext('2d');
+  const dpr=Math.min(devicePixelRatio||1,2);
+  let W=0,H=0,P=[],vis=true,raf=0,rt;
+  const size=()=>{
+    W=hero.clientWidth;H=hero.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;
+    c.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(70,W*H/16000));
+    P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.6}));
+  };
+  const draw=()=>{
+    raf=0;if(!vis)return;
+    c.clearRect(0,0,W,H);
+    for(let i=0;i<P.length;i++){
+      const p=P[i];
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      c.fillStyle='rgba(145,185,230,.7)';
+      c.beginPath();c.arc(p.x,p.y,p.r,0,6.283);c.fill();
+      for(let j=i+1;j<P.length;j++){
+        const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<130){
+          c.strokeStyle='rgba(91,155,224,'+(.18*(1-d/130)).toFixed(3)+')';
+          c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke();
+        }
+      }
+    }
+    raf=requestAnimationFrame(draw);
+  };
+  size();draw();
+  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,200)});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{
+      vis=es[0].isIntersecting;
+      hero.classList.toggle('pz',!vis);
+      if(vis&&!raf)draw();
+    }).observe(hero);
+  }
+}
+
+/* hiệu ứng xuất hiện + đếm số */
+const count=el=>$$('[data-count]',el).forEach(b=>{
+  if(rm)return;
+  const t=+b.dataset.count,t0=performance.now(),d=1400;
+  const f=n=>{
+    const k=Math.min(1,(n-t0)/d);
+    b.textContent=Math.round(t*(1-Math.pow(1-k,3)));
+    if(k<1)requestAnimationFrame(f);
+  };
+  f(t0);
+});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((es,o)=>es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');o.unobserve(e.target);
+      if(e.target.classList.contains('st'))count(e.target);
+    }
+  }),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  $$('.rv,.sh').forEach(e=>io.observe(e));
+}else $$('.rv,.sh').forEach(e=>e.classList.add('in'));
+
+/* lọc dự án */
+const bento=$('.bento'),bs=$$('.b',bento),fbtn=$$('.flt button');
+let ft=0;
+fbtn.forEach(btn=>btn.addEventListener('click',()=>{
+  const f=btn.dataset.f,t=++ft;
+  fbtn.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+  bento.classList.toggle('fl',f!=='all');
+  bs.forEach(b=>{
+    const m=f==='all'||b.dataset.cat===f;
+    if(m){
+      b.hidden=false;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.remove('out')));
+    }else{
+      b.classList.add('out');
+      setTimeout(()=>{if(t===ft)b.hidden=true},300);
+    }
+  });
 }));
 
-const items = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
-      }
+/* phòng trưng bày demo */
+const D=[
+  ['demos/cafe-nhat.html','Demo Aoi Kissa 青喫茶'],
+  ['demos/trung-tam-tieng-nhat.html','Demo Sora Nihongo'],
+  ['demos/su-kien-van-hoa.html','Demo Hội Trăng Thu 秋の月']
+];
+const tabs=$$('.tabs [role=tab]'),ifr=$('#ifr'),vp=$('#vp'),url=$('#url'),op=$('#open'),stage=$('#stage');
+let cur=0,ti;
+const pick=(i,foc)=>{
+  tabs.forEach((t,k)=>{t.setAttribute('aria-selected',String(k===i));t.tabIndex=k===i?0:-1});
+  if(foc)tabs[i].focus();
+  vp.setAttribute('aria-labelledby','tb'+i);
+  url.textContent=D[i][0];op.href=D[i][0];
+  if(i===cur)return;
+  cur=i;
+  ifr.classList.add('f');
+  clearTimeout(ti);
+  ti=setTimeout(()=>{
+    ifr.title=D[i][1];
+    ifr.onload=()=>ifr.classList.remove('f');
+    ifr.src=D[i][0];
+    setTimeout(()=>ifr.classList.remove('f'),1500);
+  },220);
+};
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>pick(i));
+  t.addEventListener('keydown',e=>{
+    const n=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:-1;
+    if(n>=0){e.preventDefault();pick(n,true)}
+  });
+});
+const dbtn=$$('.devs button');
+dbtn.forEach(b=>b.addEventListener('click',()=>{
+  dbtn.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  stage.className='stage'+(b.dataset.d==='d'?'':' '+b.dataset.d);
+}));
+$$('[data-demo]').forEach(el=>{
+  const go=()=>{
+    pick(+el.dataset.demo);
+    $('#gallery').scrollIntoView({behavior:rm?'auto':'smooth'});
+  };
+  el.addEventListener('click',go);
+  if(el.getAttribute('role')==='button')el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}
+  });
+});
+
+/* tỉ lệ thu nhỏ của ảnh xem trước */
+const shots=$$('.shot');
+const setScale=el=>el.style.setProperty('--s',(el.clientWidth/1280).toFixed(4));
+shots.forEach(setScale);
+if('ResizeObserver' in window){
+  const ro=new ResizeObserver(es=>es.forEach(e=>setScale(e.target)));
+  shots.forEach(s=>ro.observe(s));
+}else addEventListener('resize',()=>shots.forEach(setScale));
+
+/* nghiêng thẻ + nút từ tính */
+if(fine&&!rm){
+  $$('.pv').forEach(p=>{
+    p.addEventListener('pointermove',e=>{
+      const r=p.getBoundingClientRect(),
+            x=(e.clientX-r.left)/r.width-.5,
+            y=(e.clientY-r.top)/r.height-.5;
+      p.style.transform='perspective(900px) rotateY('+(x*6).toFixed(2)+'deg) rotateX('+(-y*6).toFixed(2)+'deg)';
     });
-  }, { threshold: 0.12 });
-  items.forEach(el => io.observe(el));
-} else {
-  items.forEach(el => el.classList.add('visible'));
+    p.addEventListener('pointerleave',()=>{p.style.transform=''});
+  });
+  const mgw=$('.mgw'),mg=$('.mg');
+  document.addEventListener('pointermove',e=>{
+    const r=mgw.getBoundingClientRect(),
+          dx=e.clientX-(r.left+r.width/2),
+          dy=e.clientY-(r.top+r.height/2);
+    mg.style.transform=Math.hypot(dx,dy)<r.width?'translate('+(dx*.3).toFixed(1)+'px,'+(dy*.3).toFixed(1)+'px)':'';
+  });
 }
+
+/* năm ở chân trang */
+$('#yr').textContent=new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
