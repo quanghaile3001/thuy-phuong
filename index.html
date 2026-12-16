@@ -245,11 +245,12 @@ footer .sh{margin-bottom:24px}
 .hj{font-family:'Noto Serif JP',serif;font-weight:500;font-size:clamp(1.6rem,8vw,6.5rem);white-space:nowrap;letter-spacing:.04em;margin:0}
 .hj span{background:linear-gradient(90deg,var(--ink),var(--bl2),#5B9BE0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .em small{display:block;color:var(--mu);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-top:26px}
-.cts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
-.ct{display:flex;flex-direction:column;align-items:center;min-height:44px;padding:14px 22px;border:1px solid var(--ln);border-radius:16px;background:#fff;box-shadow:0 10px 26px -20px rgba(15,42,68,.35);transition:border-color .3s,transform .3s;max-width:100%}
-.ct:hover{border-color:var(--bl2);transform:translateY(-2px)}
+.cts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1020px;margin:30px auto 0}
+.ct{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;padding:14px 18px;border:1px solid var(--ln);border-radius:16px;background:#fff;box-shadow:0 10px 26px -20px rgba(15,42,68,.35);transition:border-color .3s,transform .3s;min-width:0}
+@media(hover:hover){.ct:hover{border-color:var(--bl2);transform:translateY(-2px)}}
+@media(max-width:700px){.cts{grid-template-columns:1fr}.ct strong{font-size:.95rem}}
 .ct small{color:var(--mu);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.ct strong{font-weight:500;font-size:.98rem;color:var(--ink);overflow-wrap:anywhere}
+.ct strong{font-weight:500;font-size:clamp(.85rem,1.05vw,.98rem);color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .mgw{width:fit-content;margin:40px auto 0}
 .mg{display:grid;place-items:center;width:clamp(140px,16vw,190px);aspect-ratio:1;padding:16px;border-radius:50%;background:var(--bl);color:#fff;font-weight:500;font-size:.9rem;line-height:1.4;transition:background .3s,color .3s,transform .25s ease-out}
 .mg:hover{background:var(--ink);color:#fff}
