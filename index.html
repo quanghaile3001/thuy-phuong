@@ -264,6 +264,42 @@ footer .sh{margin-bottom:24px}
 @media(max-width:767px){.devs{display:none}.stage{height:60vh;min-height:0;padding:0!important}.stage .vp{width:100%!important;border-radius:0!important;box-shadow:none!important}}
 @media(max-width:640px){.bento{grid-template-columns:1fr}.b1,.b6{grid-column:auto}.tl{grid-template-columns:1fr;gap:26px}.tl::before{top:0;bottom:0;left:7px;right:auto;width:1px;height:auto}.js .tl::after{display:none}.tl li{padding:0 0 0 38px}.tl li::before{top:4px}.info{grid-template-columns:1fr}.info .s2{grid-column:auto}.sk{grid-template-columns:1fr}.b p,.b .mt,.tl span,.st span,.info strong{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .rv,.js .hi,.js .nm .ch{opacity:1;transform:none}.js .mk>span{transform:none}.js .tl::after{transform:none}.ln2{width:140px}#cv,#ld,#cd,#cr{display:none!important}}
+/* ===== 3D: hero, avatar, the du an, phong demo, so lieu, tieu de ===== */
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;opacity:0;transition:opacity .8s}
+.gl3d #gl{opacity:1}
+#cv{transition:opacity .6s}
+.gl3d #cv{opacity:0}
+.avw.t3{perspective:900px}
+.avw.t3 .av{translate:0 0 20px}
+.avw.t3 .rg{translate:0 0 -60px}
+.avw.t3 .hk{translate:0 0 50px}
+.gl3{position:absolute;inset:0;pointer-events:none;opacity:var(--go,0);background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.42),rgba(255,255,255,0) 55%)}
+.av .im>.gl3{z-index:1;border-radius:inherit}
+.b>.gl3{position:absolute;inset:0;z-index:3;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(91,155,224,.2),rgba(91,155,224,0) 55%)}
+@media (hover:hover) and (pointer:fine){
+.b.t3d{transform-style:preserve-3d;transition:opacity .3s,scale .3s,border-color .3s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.b.t3d.tilting{z-index:3;transition:opacity .3s,scale .3s,border-color .3s,transform .12s ease-out}
+.b.t3d .lb{transform:translateZ(20px)}
+.b.t3d h3{transform:translateZ(30px)}
+.b.t3d>.big{transform:translateZ(-40px)}
+}
+@supports (overflow:clip){@media (hover:hover) and (pointer:fine){.b.t3d{overflow:clip}}}
+.js .st b{transform:perspective(700px) rotateX(-90deg);transform-origin:50% 100%;opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.js .st.in b{transform:none;opacity:1}
+.js .st div:nth-child(2) b{transition-delay:.12s}
+.js .st div:nth-child(3) b{transition-delay:.24s}
+.js .st div:nth-child(4) b{transition-delay:.36s}
+.js .mk>span.fl{transform:none;perspective:700px}
+.js .mk .fw{display:inline-block;transform-origin:50% 100%;transform:rotateX(-90deg);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--w,0)*.09s),opacity .5s calc(var(--w,0)*.09s)}
+.js .sh.in .mk .fw{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){
+#gl{display:none!important}
+.avw.t3{perspective:none}
+.avw.t3 .av,.avw.t3 .rg,.avw.t3 .hk{translate:none;rotate:none}
+.gl3{display:none}
+.js .st b{transform:none;opacity:1}
+.js .mk .fw{transform:none;opacity:1}
+}
 </style>
 </head>
 <body>
@@ -620,7 +656,7 @@ if(!rm&&cv.getContext){
     P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.6}));
   };
   const draw=()=>{
-    raf=0;if(!vis)return;
+    raf=0;if(!vis||root.classList.contains('gl3d'))return;
     c.clearRect(0,0,W,H);
     for(let i=0;i<P.length;i++){
       const p=P[i];
@@ -639,7 +675,7 @@ if(!rm&&cv.getContext){
     }
     raf=requestAnimationFrame(draw);
   };
-  size();draw();
+  size();draw();window.__hero2d=()=>{if(!raf)draw()};
   addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,200)});
   if('IntersectionObserver' in window){
     new IntersectionObserver(es=>{
@@ -755,6 +791,324 @@ if(fine&&!rm){
 
 /* năm ở chân trang */
 $('#yr').textContent=new Date().getFullYear();
+})();
+</script>
+<script type="module">
+(async function(){
+const hero=document.getElementById('hero'),cv2=document.getElementById('cv');
+if(!hero||!cv2)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+try{
+  const pc=document.createElement('canvas');
+  const px=pc.getContext('webgl2')||pc.getContext('webgl');
+  if(!px)return;
+  const lose=px.getExtension('WEBGL_lose_context');
+  if(lose)lose.loseContext();
+}catch(e){return}
+let THREE;
+try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){return}
+const root=document.documentElement;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const geos=[],mats=[];
+let renderer=null,gl=null,envRT=null,io=null,ro=null,dead=false,raf=0;
+const bail=()=>{
+  if(dead)return;dead=true;
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  try{if(io)io.disconnect();if(ro)ro.disconnect()}catch(e){}
+  try{geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());if(envRT)envRT.dispose();if(renderer)renderer.dispose()}catch(e){}
+  if(gl&&gl.parentNode)gl.parentNode.removeChild(gl);
+  root.classList.remove('gl3d');
+  if(typeof window.__hero2d==='function')window.__hero2d();
+};
+try{
+  const small=innerWidth<768;
+  gl=document.createElement('canvas');gl.id='gl';gl.setAttribute('aria-hidden','true');
+  renderer=new THREE.WebGLRenderer({canvas:gl,antialias:!small,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,small?1.25:1.5));
+  renderer.setClearColor(0x000000,0);
+  renderer.debug.onShaderError=()=>{setTimeout(bail,0)};
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0xF7F9FC,30,90);
+  const CAMD=14;
+  const camera=new THREE.PerspectiveCamera(55,1,.1,200);
+  /* bien hat */
+  const cols=small?60:100,rows=small?30:60,n=cols*rows;
+  const pos=new Float32Array(n*3),seed=new Float32Array(n);
+  const ZMAX=8,ZMIN=-62;
+  let k=0;
+  for(let j=0;j<rows;j++){
+    const tj=j/(rows-1);
+    const z0=ZMAX-Math.pow(tj,1.3)*(ZMAX-ZMIN);
+    const wd=26+1.7*(ZMAX-z0);
+    for(let i=0;i<cols;i++){
+      const ti=i/(cols-1)-.5;
+      pos[k*3]=ti*wd+(Math.random()-.5)*wd/cols*.6;
+      pos[k*3+1]=0;
+      pos[k*3+2]=z0+(Math.random()-.5)*.8;
+      seed[k]=Math.random();
+      k++;
+    }
+  }
+  const VS=['uniform float uTime;uniform float uSize;uniform float uPR;attribute float aSeed;varying float vH;varying float vF;',
+  'void main(){vec3 p=position;',
+  'float w=sin(p.x*.17+uTime*.65)*.62+sin(p.z*.21+uTime*.5)*.55+sin((p.x*.6+p.z)*.12+uTime*.4)*.6+sin(p.x*.45-p.z*.3+uTime*1.05+aSeed*6.2831)*.1;',
+  'p.y+=w;vH=clamp(w*.3+.5,0.,1.);',
+  'vec4 mv=modelViewMatrix*vec4(p,1.);float d=max(-mv.z,.001);',
+  'vF=(1.-smoothstep(22.,78.,d))*smoothstep(2.,6.,d);',
+  'gl_PointSize=clamp(uSize*uPR*(14./d)*(.8+aSeed*.7),1.1*uPR,7.*uPR);',
+  'gl_Position=projectionMatrix*mv;}'].join(' ');
+  const FS=['uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uFog;varying float vH;varying float vF;',
+  'void main(){vec2 c=gl_PointCoord-.5;float r=length(c);if(r>.5)discard;',
+  'float a=1.-smoothstep(.1,.5,r);',
+  'vec3 col=mix(uC1,uC2,smoothstep(.15,.95,vH));',
+  'col=mix(uFog,col,.35+.65*vF);',
+  'gl_FragColor=vec4(col,a*vF*.8);}'].join(' ');
+  const uni={
+    uTime:{value:0},uSize:{value:small?3.2:2.6},uPR:{value:renderer.getPixelRatio()},
+    uC1:{value:new THREE.Vector3(.1843,.4353,.698)},
+    uC2:{value:new THREE.Vector3(.788,.839,.89)},
+    uFog:{value:new THREE.Vector3(.969,.976,.988)}
+  };
+  const sg=new THREE.BufferGeometry();
+  sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  sg.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));
+  const sm=new THREE.ShaderMaterial({uniforms:uni,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false});
+  geos.push(sg);mats.push(sm);
+  const sea=new THREE.Points(sg,sm);sea.frustumCulled=false;
+  scene.add(sea);
+  /* moi truong gia lap cho kinh */
+  try{
+    const pm=new THREE.PMREMGenerator(renderer);
+    const es=new THREE.Scene();
+    const sgeo=new THREE.SphereGeometry(10,24,16);
+    const pa=sgeo.attributes.position,ca=new Float32Array(pa.count*3);
+    for(let i=0;i<pa.count;i++){const t=(pa.getY(i)/10+1)/2;ca[i*3]=.55+.4*t;ca[i*3+1]=.68+.3*t;ca[i*3+2]=.82+.16*t}
+    sgeo.setAttribute('color',new THREE.BufferAttribute(ca,3));
+    const smat=new THREE.MeshBasicMaterial({side:THREE.BackSide,vertexColors:true});
+    es.add(new THREE.Mesh(sgeo,smat));
+    const pgeo=new THREE.PlaneGeometry(6,3);
+    const pmat=new THREE.MeshBasicMaterial({color:new THREE.Color(5,5,5.5),side:THREE.DoubleSide});
+    const p1=new THREE.Mesh(pgeo,pmat);p1.position.set(4,6,5);p1.lookAt(0,0,0);
+    const p2=new THREE.Mesh(pgeo,pmat);p2.position.set(-6,2,-4);p2.scale.set(.6,.6,.6);p2.lookAt(0,0,0);
+    es.add(p1,p2);
+    envRT=pm.fromScene(es,.03);
+    scene.environment=envRT.texture;
+    pm.dispose();sgeo.dispose();smat.dispose();pgeo.dispose();pmat.dispose();
+  }catch(e){}
+  scene.add(new THREE.HemisphereLight(0xffffff,0xC9D6E3,.9));
+  const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(4,6,6);scene.add(dl);
+  const dl2=new THREE.DirectionalLight(0x5B9BE0,.9);dl2.position.set(-6,-2,4);scene.add(dl2);
+  /* khoi kinh */
+  const mk=(geo,o)=>{
+    geos.push(geo);
+    const m=new THREE.MeshPhysicalMaterial(Object.assign({color:0xB9D3EE,metalness:0,roughness:.12,transparent:true,opacity:.5,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.2,depthWrite:false},o||{}));
+    mats.push(m);
+    const me=new THREE.Mesh(geo,m);me.renderOrder=1;return me;
+  };
+  const icoG=new THREE.IcosahedronGeometry(1.5,0);
+  const ico=mk(icoG,{flatShading:true});
+  const eg=new THREE.EdgesGeometry(icoG);geos.push(eg);
+  const em=new THREE.LineBasicMaterial({color:0x2F6FB2,transparent:true,opacity:.5});mats.push(em);
+  ico.add(new THREE.LineSegments(eg,em));
+  const torus=mk(new THREE.TorusGeometry(1.1,.36,24,64),{color:0xC9D6E3});
+  const knot=mk(new THREE.TorusKnotGeometry(.7,.22,120,16),{color:0x9CC3EC});
+  const rig=new THREE.Group();rig.add(ico,torus,knot);scene.add(rig);
+  const items=[
+    {m:ico,fx:.88,fy:.5,s:1,ph:0,rx:.12,ry:.18,by:0},
+    {m:torus,fx:.55,fy:-.75,s:1,ph:2,rx:.18,ry:.1,by:0},
+    {m:knot,fx:-.88,fy:.45,s:1,ph:4,rx:.1,ry:.22,by:0}
+  ];
+  const layout=()=>{
+    const w=Math.max(hero.clientWidth,1),h=Math.max(hero.clientHeight,1);
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();
+    const hh=Math.tan(camera.fov*Math.PI/360)*CAMD,hw=hh*camera.aspect;
+    const sc=clamp(camera.aspect/1.78,.55,1);
+    items.forEach(it=>{it.by=2.2+it.fy*hh;it.m.scale.setScalar(it.s*sc);it.m.position.x=it.fx*hw;it.m.position.y=it.by});
+    sea.scale.x=clamp(camera.aspect/1.78,.3,1.4);
+  };
+  /* tuong tac */
+  let inX=0,inY=0,cx=0,cy=0,lastIn=-1e9,scrollP=0,vis=true,prev=0,t=0;
+  addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    inX=(e.clientX/innerWidth-.5)*2;inY=(e.clientY/innerHeight-.5)*2;lastIn=performance.now();
+  },{passive:true});
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches){
+    addEventListener('deviceorientation',e=>{
+      if(e.gamma==null||e.beta==null)return;
+      inX=clamp(e.gamma/30,-1,1);inY=clamp((e.beta-50)/30,-1,1);lastIn=performance.now();
+    },{passive:true});
+  }
+  const onScroll=()=>{scrollP=clamp(window.scrollY/Math.max(hero.clientHeight,1),0,1)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const frame=now=>{
+    raf=0;
+    if(dead||!vis||document.hidden)return;
+    try{
+      const dt=Math.min((now-prev)/1000,.05);prev=now;t+=dt;
+      let tx=inX,ty=inY;
+      if(now-lastIn>2500){tx=Math.sin(t*.35)*.5;ty=Math.cos(t*.28)*.3}
+      const kk=1-Math.exp(-dt*3.5);
+      cx+=(tx-cx)*kk;cy+=(ty-cy)*kk;
+      uni.uTime.value=t;
+      rig.rotation.y=cx*.28;rig.rotation.x=cy*.14;
+      camera.position.set(cx*1.4,3.2-scrollP*1.6-cy*.4,CAMD+scrollP*6);
+      camera.lookAt(0,2.2-scrollP*1.2,0);
+      for(let i=0;i<items.length;i++){const it=items[i];it.m.rotation.x+=dt*it.rx;it.m.rotation.y+=dt*it.ry;it.m.position.y=it.by+Math.sin(t*.8+it.ph)*.35}
+      renderer.render(scene,camera);
+      raf=requestAnimationFrame(frame);
+    }catch(err){bail()}
+  };
+  const sync=()=>{
+    if(dead)return;
+    if(vis&&!document.hidden){if(!raf){prev=performance.now();raf=requestAnimationFrame(frame)}}
+    else if(raf){cancelAnimationFrame(raf);raf=0}
+  };
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()});
+    io.observe(hero);
+  }
+  let rt=0;
+  const onResize=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!dead)layout()},120)};
+  if(window.ResizeObserver){ro=new ResizeObserver(onResize);ro.observe(hero)}
+  else addEventListener('resize',onResize);
+  layout();
+  renderer.render(scene,camera);
+  if(renderer.getContext().isContextLost())throw new Error('lost');
+  cv2.insertAdjacentElement('afterend',gl);
+  gl.addEventListener('webglcontextlost',e=>{e.preventDefault();bail()},false);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!dead)root.classList.add('gl3d')}));
+  sync();
+}catch(err){bail()}
+})();
+</script>
+<script>
+(function(){
+'use strict';
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.prototype.slice.call(r.querySelectorAll(s));
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* 6. tieu de lat 3D tung tu (giu cau truc .mk; bo qua .hj o chan trang vi dung chu gradient) */
+$$('.sh h2.mk>span').forEach(sp=>{
+  const words=sp.textContent.trim().split(' ').filter(Boolean);
+  if(!words.length)return;
+  sp.textContent='';
+  words.forEach((w,i)=>{
+    const s=document.createElement('span');
+    s.className='fw';s.style.setProperty('--w',i);s.textContent=w;
+    sp.appendChild(s);
+    if(i<words.length-1)sp.appendChild(document.createTextNode(' '));
+  });
+  sp.classList.add('fl');
+});
+
+/* 2. anh dai dien nghieng 3D + glare */
+const hero=$('#hero'),avw=$('.avw'),av=$('.av'),hk=$('.avw .hk'),rings=$$('.avw .rg');
+if(hero&&avw&&av){
+  const im=$('.im',av),g=document.createElement('span');
+  g.className='gl3';g.setAttribute('aria-hidden','true');
+  (im||av).appendChild(g);
+  avw.classList.add('t3');
+  const MAX=12*Math.PI/180,sway=!fine;
+  let tx=0,ty=0,cx=0,cy=0,gx=50,gy=30,tgo=0,go=0,run=false,vis=true,orient=false;
+  const apply=()=>{
+    const a=-cy*MAX,b=cx*MAX,m=Math.hypot(a,b);
+    const rot=m<1e-4?'':(a/m).toFixed(4)+' '+(b/m).toFixed(4)+' 0 '+m.toFixed(4)+'rad';
+    av.style.rotate=rot;
+    rings.forEach(r=>{r.style.rotate=rot});
+    if(hk)hk.style.rotate=rot;
+    av.style.setProperty('--gx',gx.toFixed(1)+'%');
+    av.style.setProperty('--gy',gy.toFixed(1)+'%');
+    av.style.setProperty('--go',go.toFixed(2));
+  };
+  const kick=()=>{if(!run&&vis){run=true;requestAnimationFrame(loop)}};
+  const loop=t=>{
+    run=false;
+    if(!vis)return;
+    if(sway&&!orient){
+      const s=t/1000;
+      tx=Math.sin(s*.7)*.6;ty=Math.cos(s*.5)*.4;
+      gx=50+tx*45;gy=40+ty*45;tgo=.7;
+    }
+    cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;go+=(tgo-go)*.1;
+    apply();
+    if(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002||Math.abs(tgo-go)>.01||(sway&&!orient))kick();
+  };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(hero);
+  }
+  if(fine){
+    addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch'||!vis)return;
+      const r=avw.getBoundingClientRect(),q=av.getBoundingClientRect();
+      const w=Math.max(r.width,280),h=Math.max(r.height,320);
+      tx=clamp((e.clientX-(r.left+r.width/2))/(w*2),-1,1);
+      ty=clamp((e.clientY-(r.top+r.height/2))/(h*2),-1,1);
+      gx=clamp((e.clientX-q.left)/Math.max(q.width,1)*100,0,100);
+      gy=clamp((e.clientY-q.top)/Math.max(q.height,1)*100,0,100);
+      tgo=1;kick();
+    },{passive:true});
+    document.documentElement.addEventListener('mouseleave',()=>{tx=0;ty=0;tgo=0;kick()});
+  }else{
+    addEventListener('deviceorientation',e=>{
+      if(e.gamma==null||e.beta==null)return;
+      orient=true;
+      tx=clamp(e.gamma/30,-1,1);ty=clamp((e.beta-50)/30,-1,1);
+      gx=50+tx*40;gy=40+ty*40;tgo=.8;kick();
+    },{passive:true});
+    kick();
+  }
+}
+
+/* 3. the du an nghieng 3D + glare (chi may co chuot) */
+if(fine){
+  $$('.bento .b').forEach(b=>{
+    const g=document.createElement('span');
+    g.className='gl3';g.setAttribute('aria-hidden','true');
+    b.appendChild(g);
+    b.classList.add('t3d');
+    b.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch')return;
+      const r=b.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      const px=clamp((e.clientX-r.left)/r.width,0,1),py=clamp((e.clientY-r.top)/r.height,0,1);
+      b.classList.add('tilting');
+      b.style.transform='perspective(900px) rotateX('+((.5-py)*14).toFixed(2)+'deg) rotateY('+((px-.5)*14).toFixed(2)+'deg)';
+      b.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+      b.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+      b.style.setProperty('--go','1');
+    });
+    b.addEventListener('pointerleave',()=>{
+      b.classList.remove('tilting');
+      b.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg)';
+      b.style.setProperty('--go','0');
+    });
+    b.addEventListener('transitionend',e=>{
+      if(e.target===b&&e.propertyName==='transform'&&!b.classList.contains('tilting'))b.style.transform='';
+    });
+  });
+}
+
+/* 4. phong demo: khung trinh duyet lat len theo tien do cuon */
+const win=$('#web .win'),gd=$('#gd');
+if(win&&gd){
+  win.style.transformOrigin='50% 100%';
+  let tk=0,last='';
+  const upd=()=>{
+    tk=0;
+    const vh=window.innerHeight||800,y=gd.getBoundingClientRect().bottom;
+    const p=clamp((vh-y)/(vh*.7),0,1),e=1-Math.pow(1-p,3);
+    const v=p>=.995?'':'perspective(1400px) rotateX('+(18*(1-e)).toFixed(2)+'deg) scale('+(.92+.08*e).toFixed(3)+')';
+    if(v!==last){win.style.transform=v;last=v}
+  };
+  const req=()=>{if(!tk)tk=requestAnimationFrame(upd)};
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',req);
+  upd();
+}
 })();
 </script>
 </body>
