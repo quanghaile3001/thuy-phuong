@@ -555,8 +555,9 @@ addEventListener('keydown',e=>{
 });
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
-/* con trỏ tuỳ chỉnh */
-if(fine&&!rm){
+/* con trỏ tuỳ chỉnh: đã tắt theo phản hồi (dễ tưởng là lỗi chuột); đổi false thành true để bật lại */
+const CUSTOM_CURSOR=false;
+if(CUSTOM_CURSOR&&fine&&!rm){
   const cd=$('#cd'),cr=$('#cr');
   root.classList.add('cur');
   let x=0,y=0,rx=0,ry=0,run=false;
