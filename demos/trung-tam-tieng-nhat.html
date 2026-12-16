@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sora Nihongo – Trung tâm tiếng Nhật (demo hư cấu)</title>
+<meta name="description" content="Trang demo hư cấu cho trung tâm tiếng Nhật Sora Nihongo. Không phải doanh nghiệp thật.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2A44;
+  --navy2:#1E3A5F;
+  --blue:#2F6FB2;
+  --white:#FFFFFF;
+  --bg:#F5F7FA;
+  --text:#2B2F36;
+  --line:#D9DEE5;
+  --muted:#5b6472;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65;font-size:16px;-webkit-text-size-adjust:100%}
+.jp{font-family:'Noto Serif JP',serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg)}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--blue)}
+.eyebrow .jp{letter-spacing:.2em;text-transform:none;font-weight:400;color:var(--muted)}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);color:var(--navy);margin:10px 0 8px;line-height:1.3;font-weight:600}
+.lead{color:var(--muted);max-width:620px;margin-bottom:40px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.back{font-size:.85rem;color:var(--navy);border:1px solid var(--line);padding:6px 12px;border-radius:4px;background:var(--white);white-space:nowrap}
+.back:hover{border-color:var(--blue);color:var(--blue)}
+.logo{font-weight:700;color:var(--navy);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.logo .jp{color:var(--blue);font-size:1.15rem}
+nav{display:flex;gap:20px;font-size:.9rem}
+nav a{color:var(--text)}
+nav a:hover{color:var(--blue)}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;border-top:0;position:relative;overflow:hidden;padding:96px 0}
+.hero .kanji{position:absolute;right:-10px;top:10px;font-size:clamp(9rem,28vw,22rem);line-height:1;color:rgba(255,255,255,.05);font-family:'Noto Serif JP',serif;font-weight:700;pointer-events:none}
+.hero .tag{font-size:.85rem;letter-spacing:.2em;color:#a9c4e4}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.2;font-weight:600;margin:16px 0 18px;max-width:720px}
+.hero p{max-width:540px;color:#d3deec;margin-bottom:32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:4px;font-weight:500;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#2660a0}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid rgba(255,255,255,.2);max-width:620px}
+.stats div{padding:16px 12px 0 0}
+.stats b{display:block;font-size:1.3rem;font-weight:600}
+.stats span{font-size:.82rem;color:#a9c4e4}
+
+/* cards */
+.grid{display:grid;gap:20px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.g4,.g3{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column}
+.card .lv{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.card .lv b{font-size:1.9rem;color:var(--navy);font-weight:700}
+.card .lv span{color:var(--blue);font-size:1.1rem}
+.card dl{font-size:.92rem}
+.card dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:12px}
+.card dd{color:var(--text)}
+
+/* timeline */
+.timeline{list-style:none;position:relative;margin-left:8px;padding-left:32px;border-left:1px solid var(--line)}
+.timeline li{position:relative;padding-bottom:32px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-39px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+.timeline .when{font-size:.8rem;color:var(--blue);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.timeline h3{color:var(--navy);font-size:1.1rem;font-weight:600;margin:2px 0}
+.timeline p{color:var(--muted);font-size:.95rem;max-width:620px}
+
+/* teachers */
+.teacher{text-align:center;align-items:center}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--navy2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1.5rem;letter-spacing:.05em;margin-bottom:14px;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.teacher h3{color:var(--navy);font-size:1.05rem}
+.teacher .role{color:var(--blue);font-size:.85rem;margin-bottom:10px}
+.teacher p{font-size:.9rem;color:var(--muted)}
+
+/* price table */
+.price.card{position:relative}
+.price.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.price .badge{position:absolute;top:-11px;left:24px;background:var(--blue);color:#fff;font-size:.72rem;padding:2px 10px;border-radius:3px;letter-spacing:.06em}
+.price h3{color:var(--navy);font-size:1.1rem}
+.price .amt{font-size:1.7rem;font-weight:700;color:var(--navy);margin:8px 0 2px}
+.price .amt small{font-size:.85rem;font-weight:400;color:var(--muted)}
+.price ul{list-style:none;margin:16px 0 20px;font-size:.92rem;flex:1}
+.price li{padding:8px 0;border-top:1px solid var(--line)}
+.price li::before{content:"✓ ";color:var(--blue);font-weight:700}
+.price .btn{text-align:center}
+.price .btn.out{border-color:var(--navy);color:var(--navy);background:transparent}
+.price .btn.out:hover{background:var(--navy);color:#fff}
+.note{font-size:.82rem;color:var(--muted);margin-top:16px}
+.tablewrap{overflow-x:auto;margin-top:32px;border:1px solid var(--line);border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--bg);color:var(--navy);font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+
+/* form */
+.formbox{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+@media(max-width:800px){.formbox{grid-template-columns:1fr;gap:24px}}
+form{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px}
+label{display:block;font-size:.85rem;font-weight:500;color:var(--navy);margin-bottom:6px}
+.field{margin-bottom:18px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:16px;color:var(--text);background:#fff}
+input:focus,select:focus{outline:2px solid rgba(47,111,178,.35);border-color:var(--blue)}
+form .btn{width:100%}
+.msg{display:none;margin-top:16px;padding:12px 14px;border-left:3px solid var(--blue);background:var(--bg);font-size:.9rem;border-radius:0 4px 4px 0}
+.msg.show{display:block}
+.err{color:#2B2F36;font-size:.8rem;margin-top:4px;display:none;font-weight:500}
+.field.bad input,.field.bad select{border-color:var(--navy);background:var(--bg)}
+.field.bad .err{display:block}
+
+footer{background:var(--navy);color:#c4d2e4;padding:48px 0 28px;font-size:.9rem}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.15)}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+footer h4{color:#fff;font-weight:600;margin-bottom:10px;font-size:.95rem}
+footer a:hover{color:#fff}
+footer li{list-style:none;margin-bottom:6px}
+.copy{padding-top:20px;font-size:.8rem;color:#8ea5c2}
+@media(max-width:600px){section{padding:56px 0}.hero{padding:64px 0}.bar .logo span.t{font-size:.95rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="jp">空</span><span class="t">Sora Nihongo</span></a>
+    <nav>
+      <a href="#khoa-hoc">Khóa học</a>
+      <a href="#lo-trinh">Lộ trình</a>
+      <a href="#giang-vien">Giảng viên</a>
+      <a href="#bang-gia">Bảng giá</a>
+      <a href="#dang-ky">Đăng ký</a>
+    </nav>
+    <a class="back" href="../index.html">← Về portfolio</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="kanji" aria-hidden="true">空</div>
+  <div class="wrap">
+    <div class="tag jp">日本語を、確かな一歩から。</div>
+    <h1>Học tiếng Nhật bài bản, từ N5 đến N2.</h1>
+    <p>Sora Nihongo xây dựng chương trình theo chuẩn JLPT: giáo trình rõ ràng, lớp nhỏ, đánh giá định kỳ để bạn luôn biết mình đang ở đâu.</p>
+    <div class="btns">
+      <a class="btn primary" href="#dang-ky">Đăng ký học thử</a>
+      <a class="btn ghost" href="#khoa-hoc">Xem khóa học</a>
+    </div>
+    <div class="stats">
+      <div><b>4 cấp độ</b><span>N5 → N2</span></div>
+      <div><b>Lớp nhỏ</b><span>tối đa 12 học viên</span></div>
+      <div><b>Thi thử</b><span>mỗi cuối giai đoạn</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="khoa-hoc" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Khóa học <span class="jp">コース</span></div>
+    <h2>Bốn khóa học theo chuẩn JLPT</h2>
+    <p class="lead">Mỗi khóa có mục tiêu đầu ra cụ thể. Thời lượng dưới đây là thông tin minh họa cho trang demo.</p>
+    <div class="grid g4">
+      <article class="card">
+        <div class="lv"><b>N5</b><span class="jp">入門</span></div>
+        <dl>
+          <dt>Thời lượng</dt><dd>3 tháng · 2 buổi/tuần</dd>
+          <dt>Đối tượng</dt><dd>Người mới bắt đầu, chưa biết bảng chữ cái.</dd>
+          <dt>Mục tiêu</dt><dd>Đọc viết Hiragana, Katakana, khoảng 100 Kanji; giao tiếp câu đơn giản.</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="lv"><b>N4</b><span class="jp">初級</span></div>
+        <dl>
+          <dt>Thời lượng</dt><dd>4 tháng · 2 buổi/tuần</dd>
+          <dt>Đối tượng</dt><dd>Đã hoàn thành N5 hoặc tương đương.</dd>
+          <dt>Mục tiêu</dt><dd>Nắm ngữ pháp cơ bản, khoảng 300 Kanji; hội thoại đời sống hằng ngày.</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="lv"><b>N3</b><span class="jp">中級</span></div>
+        <dl>
+          <dt>Thời lượng</dt><dd>6 tháng · 3 buổi/tuần</dd>
+          <dt>Đối tượng</dt><dd>Đã có nền N4, muốn đi làm hoặc du học.</dd>
+          <dt>Mục tiêu</dt><dd>Đọc hiểu văn bản ngắn, nghe hội thoại tự nhiên, khoảng 650 Kanji.</dd>
+        </dl>
+      </article>
+      <article class="card">
+        <div class="lv"><b>N2</b><span class="jp">上級</span></div>
+        <dl>
+          <dt>Thời lượng</dt><dd>8 tháng · 3 buổi/tuần</dd>
+          <dt>Đối tượng</dt><dd>Đã có nền N3, cần tiếng Nhật cho công việc.</dd>
+          <dt>Mục tiêu</dt><dd>Đọc báo, tài liệu chuyên ngành; giao tiếp công sở; khoảng 1.000 Kanji.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="lo-trinh">
+  <div class="wrap">
+    <div class="eyebrow">Lộ trình <span class="jp">学習の道</span></div>
+    <h2>Lộ trình học theo từng giai đoạn</h2>
+    <p class="lead">Mỗi giai đoạn kết thúc bằng một bài đánh giá để điều chỉnh kế hoạch học.</p>
+    <ol class="timeline">
+      <li><span class="when">Giai đoạn 1 · Tuần 1–2</span><h3>Kiểm tra đầu vào &amp; định hướng</h3><p>Làm bài test xếp lớp, trao đổi mục tiêu cá nhân, chọn khóa phù hợp.</p></li>
+      <li><span class="when">Giai đoạn 2 · N5 – N4</span><h3>Xây nền tảng</h3><p>Chữ viết, từ vựng, ngữ pháp cơ bản và phản xạ nghe nói qua tình huống quen thuộc.</p></li>
+      <li><span class="when">Giai đoạn 3 · N3</span><h3>Mở rộng và đọc hiểu</h3><p>Tăng vốn Kanji, luyện đọc đoạn văn, nghe hội thoại tốc độ tự nhiên.</p></li>
+      <li><span class="when">Giai đoạn 4 · N2</span><h3>Nâng cao &amp; ứng dụng</h3><p>Đọc tài liệu thực tế, kỹ năng giao tiếp công sở, luyện đề tổng hợp.</p></li>
+      <li><span class="when">Giai đoạn 5 · Cuối khóa</span><h3>Thi thử &amp; tổng kết</h3><p>Thi thử theo định dạng JLPT, nhận xét chi tiết và gợi ý bước tiếp theo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="giang-vien" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Giảng viên <span class="jp">講師</span></div>
+    <h2>Đội ngũ giảng viên</h2>
+    <p class="lead">Ba hồ sơ dưới đây hoàn toàn hư cấu, phục vụ mục đích minh họa giao diện.</p>
+    <div class="grid g3">
+      <article class="card teacher">
+        <div class="avatar">TM</div>
+        <h3>Trần Minh Anh</h3>
+        <div class="role">Trưởng bộ môn · N5–N4</div>
+        <p>Chuyên dạy người mới bắt đầu, phương pháp chia nhỏ kiến thức, nhiều bài tập thực hành.</p>
+      </article>
+      <article class="card teacher">
+        <div class="avatar">YS</div>
+        <h3>Yamada Sakura</h3>
+        <div class="role">Giảng viên bản ngữ · N3</div>
+        <p>Tập trung phát âm, hội thoại và văn hóa giao tiếp trong môi trường học tập và công sở.</p>
+      </article>
+      <article class="card teacher">
+        <div class="avatar">LH</div>
+        <h3>Lê Quốc Huy</h3>
+        <div class="role">Giảng viên luyện thi · N2</div>
+        <p>Phụ trách đọc hiểu, ngữ pháp nâng cao và chiến lược làm bài thi JLPT.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="bang-gia">
+  <div class="wrap">
+    <div class="eyebrow">Bảng giá <span class="jp">料金</span></div>
+    <h2>Ba gói học phí</h2>
+    <p class="lead">Mức giá hư cấu, chỉ dùng cho demo. Giá tính theo một khóa.</p>
+    <div class="grid g3">
+      <article class="card price">
+        <h3>Cơ bản</h3>
+        <div class="amt">2.400.000₫ <small>/ khóa</small></div>
+        <ul><li>Lớp nhóm tối đa 12 người</li><li>Giáo trình điện tử</li><li>1 bài thi thử cuối khóa</li></ul>
+        <a href="#dang-ky" class="btn out">Chọn gói</a>
+      </article>
+      <article class="card price featured">
+        <span class="badge">PHỔ BIẾN</span>
+        <h3>Tiêu chuẩn</h3>
+        <div class="amt">3.600.000₫ <small>/ khóa</small></div>
+        <ul><li>Lớp nhóm tối đa 8 người</li><li>Giáo trình in + điện tử</li><li>3 bài thi thử có chấm chi tiết</li><li>Hỗ trợ giải đáp ngoài giờ</li></ul>
+        <a href="#dang-ky" class="btn primary">Chọn gói</a>
+      </article>
+      <article class="card price">
+        <h3>Kèm riêng</h3>
+        <div class="amt">6.800.000₫ <small>/ khóa</small></div>
+        <ul><li>Lớp 1 kèm 1 hoặc 1 kèm 2</li><li>Lộ trình cá nhân hóa</li><li>Thi thử không giới hạn trong khóa</li><li>Tư vấn định hướng học tập</li></ul>
+        <a href="#dang-ky" class="btn out">Chọn gói</a>
+      </article>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Quyền lợi</th><th>Cơ bản</th><th>Tiêu chuẩn</th><th>Kèm riêng</th></tr></thead>
+        <tbody>
+          <tr><td>Sĩ số lớp</td><td>≤ 12</td><td>≤ 8</td><td>1–2</td></tr>
+          <tr><td>Thi thử</td><td>1</td><td>3</td><td>Không giới hạn</td></tr>
+          <tr><td>Giáo trình</td><td>Điện tử</td><td>In + điện tử</td><td>In + điện tử</td></tr>
+          <tr><td>Hỗ trợ ngoài giờ</td><td>—</td><td>Có</td><td>Có</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">* Toàn bộ số liệu giá là hư cấu.</p>
+  </div>
+</section>
+
+<section id="dang-ky" class="alt">
+  <div class="wrap formbox">
+    <div>
+      <div class="eyebrow">Đăng ký <span class="jp">申込み</span></div>
+      <h2>Đăng ký học thử</h2>
+      <p class="lead" style="margin-bottom:0">Điền thông tin để nhận tư vấn. Đây là form minh họa: dữ liệu không được gửi đi đâu cả.</p>
+    </div>
+    <form id="regForm" novalidate>
+      <div class="field"><label for="name">Họ và tên</label><input id="name" type="text" autocomplete="name" required><div class="err">Vui lòng nhập họ tên.</div></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required><div class="err">Email chưa hợp lệ.</div></div>
+      <div class="field"><label for="phone">Số điện thoại</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" required><div class="err">Số điện thoại cần 9–11 chữ số.</div></div>
+      <div class="field"><label for="course">Khóa học</label>
+        <select id="course" required>
+          <option value="">— Chọn khóa —</option>
+          <option>N5 – Nhập môn</option>
+          <option>N4 – Sơ cấp</option>
+          <option>N3 – Trung cấp</option>
+          <option>N2 – Thượng cấp</option>
+        </select><div class="err">Vui lòng chọn khóa học.</div></div>
+      <button class="btn primary" type="submit">Gửi đăng ký</button>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4><span class="jp">空</span> Sora Nihongo</h4>
+        <p>Trung tâm tiếng Nhật hư cấu, được tạo cho mục đích demo trong portfolio. Không phải doanh nghiệp thật.</p>
+      </div>
+      <div>
+        <h4>Điều hướng</h4>
+        <ul><li><a href="#khoa-hoc">Khóa học</a></li><li><a href="#lo-trinh">Lộ trình</a></li><li><a href="#giang-vien">Giảng viên</a></li><li><a href="#bang-gia">Bảng giá</a></li></ul>
+      </div>
+      <div>
+        <h4>Liên hệ (giả)</h4>
+        <ul><li>contact@example.com</li><li>0900 000 000</li><li><a href="../index.html">← Về portfolio</a></li></ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr"></span> Sora Nihongo – trang demo hư cấu. <span class="jp">ありがとうございました。</span></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+(function(){
+  var form = document.getElementById('regForm');
+  var msg = document.getElementById('msg');
+  function setBad(el, bad){ el.closest('.field').classList.toggle('bad', bad); }
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); // Không gửi dữ liệu đi đâu cả
+    var name = form.name, email = form.email, phone = form.phone, course = form.course;
+    var digits = phone.value.replace(/\D/g,'');
+    var ok = true;
+    var checks = [
+      [name, name.value.trim().length >= 2],
+      [email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())],
+      [phone, digits.length >= 9 && digits.length <= 11],
+      [course, course.value !== '']
+    ];
+    checks.forEach(function(c){ setBad(c[0], !c[1]); if(!c[1]) ok = false; });
+    if(!ok){ msg.classList.remove('show'); return; }
+    msg.textContent = 'Cảm ơn ' + name.value.trim() + '! (Thông báo giả) Yêu cầu học thử khóa ' + course.value + ' đã được ghi nhận trong demo. Không có dữ liệu nào được gửi đi.';
+    msg.classList.add('show');
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

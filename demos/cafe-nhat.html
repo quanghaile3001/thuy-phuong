@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aoi Kissa 青喫茶 — Trà &amp; cà phê kiểu Nhật (demo)</title>
+<meta name="description" content="Trang demo cho quán trà và cà phê kiểu Nhật hư cấu Aoi Kissa 青喫茶.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2A44;
+  --blue:#2F6FB2;
+  --white:#FFFFFF;
+  --paper:#F5F7FA;
+  --ink:#2B2F36;
+  --line:#D9DEE5;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Be Vietnam Pro",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.75;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+}
+.jp{font-family:"Noto Serif JP",serif;font-weight:300}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* top bar */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.back{
+  font-size:.85rem;font-weight:500;text-decoration:none;color:var(--navy);
+  border:1px solid var(--navy);padding:6px 14px;border-radius:2px;
+  white-space:nowrap;transition:.2s;
+}
+.back:hover,.back:focus-visible{background:var(--navy);color:var(--white)}
+.brand{font-family:"Noto Serif JP",serif;color:var(--navy);font-size:1rem;letter-spacing:.12em;white-space:nowrap}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{text-decoration:none;font-size:.85rem;letter-spacing:.06em;color:var(--ink)}
+nav a:hover{color:var(--blue)}
+@media(max-width:760px){nav{display:none}}
+
+/* hero */
+.hero{
+  position:relative;
+  min-height:86vh;
+  display:flex;align-items:center;
+  background:
+    linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,
+    var(--paper);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right,rgba(15,42,68,.05) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(15,42,68,.05) 1px,transparent 1px);
+  background-size:96px 96px;
+  pointer-events:none;
+}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding-top:60px;padding-bottom:60px}
+.hero .kicker{font-size:.8rem;letter-spacing:.3em;color:var(--blue);text-transform:uppercase;font-weight:500}
+.hero h1{
+  font-family:"Noto Serif JP",serif;font-weight:300;
+  color:var(--navy);font-size:clamp(2.4rem,6vw,4.4rem);
+  line-height:1.2;margin:18px 0 6px;letter-spacing:.04em;
+}
+.hero h1 small{display:block;font-size:.4em;letter-spacing:.5em;color:var(--blue);margin-top:10px}
+.hero p.slogan{max-width:440px;margin:22px 0 36px;font-size:1.05rem}
+.btn{
+  display:inline-block;background:var(--navy);color:var(--white);
+  text-decoration:none;padding:14px 34px;font-size:.9rem;letter-spacing:.1em;
+  border:1px solid var(--navy);border-radius:2px;cursor:pointer;
+  font-family:inherit;font-weight:500;transition:.2s;
+}
+.btn:hover,.btn:focus-visible{background:var(--blue);border-color:var(--blue)}
+.vertical{
+  writing-mode:vertical-rl;font-family:"Noto Serif JP",serif;
+  font-size:1.5rem;letter-spacing:.5em;color:var(--navy);
+  border-left:1px solid var(--navy);padding-left:20px;height:240px;
+}
+@media(max-width:640px){
+  .hero{min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;padding-top:64px;padding-bottom:72px}
+  .vertical{display:none}
+}
+
+/* sections */
+section{padding:112px 0}
+section.alt{background:var(--paper)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:12px;flex-wrap:wrap}
+.sec-head h2{font-family:"Noto Serif JP",serif;font-weight:400;font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--navy);letter-spacing:.05em}
+.sec-head .jp{color:var(--blue);letter-spacing:.4em;font-size:.9rem}
+.rule{width:56px;height:1px;background:var(--navy);margin:14px 0 28px}
+.lead{max-width:540px;margin-bottom:56px}
+@media(max-width:640px){section{padding:72px 0}}
+
+/* menu */
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px}
+.menu-group{margin-bottom:40px}
+.menu-group h3{
+  font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;font-weight:600;
+  color:var(--navy);padding-bottom:10px;border-bottom:1px solid var(--navy);margin-bottom:6px;
+}
+.menu-group h3 .jp{color:var(--blue);margin-left:8px;letter-spacing:.15em;text-transform:none}
+.item{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item b{font-weight:500;display:block}
+.item span.d{font-size:.85rem;color:#5a616c}
+.item .p{white-space:nowrap;color:var(--navy);font-weight:500;font-variant-numeric:tabular-nums}
+.note{font-size:.8rem;color:#5a616c;margin-top:8px}
+@media(max-width:760px){.menu-grid{grid-template-columns:1fr}}
+
+/* spaces */
+.spaces{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.space{
+  background:var(--white);border:1px solid var(--line);padding:36px 28px 32px;
+  position:relative;transition:.25s;
+}
+.space:hover{border-color:var(--blue);transform:translateY(-3px)}
+.space .no{font-family:"Noto Serif JP",serif;font-size:2.4rem;color:var(--line);line-height:1}
+.space h3{font-family:"Noto Serif JP",serif;font-weight:400;color:var(--navy);font-size:1.25rem;margin:14px 0 2px}
+.space .jp{color:var(--blue);font-size:.85rem;letter-spacing:.3em}
+.space p{margin-top:14px;font-size:.93rem}
+.space .meta{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:#5a616c}
+@media(max-width:900px){.spaces{grid-template-columns:1fr}}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+form{background:var(--white);border:1px solid var(--line);padding:36px}
+.field{margin-bottom:20px}
+label{display:block;font-size:.8rem;letter-spacing:.08em;margin-bottom:6px;color:var(--navy);font-weight:500}
+input,select{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:11px 12px;
+}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px;background:var(--white)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.msg{
+  margin-top:18px;padding:14px 16px;border-left:3px solid var(--blue);
+  background:var(--paper);font-size:.92rem;display:none;
+}
+.msg.show{display:block}
+.msg.err{border-left-color:var(--navy)}
+.hours{list-style:none;margin-top:24px}
+.hours li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:.95rem}
+@media(max-width:860px){.book{grid-template-columns:1fr;gap:40px}}
+@media(max-width:480px){form{padding:24px 18px}.row{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--navy);color:#d5dde8;padding:64px 0 32px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{font-family:"Noto Serif JP",serif;font-weight:400;color:var(--white);font-size:1.1rem;letter-spacing:.1em;margin-bottom:12px}
+footer p,footer li{font-size:.9rem}
+footer ul{list-style:none}
+footer a{text-decoration:none}
+footer a:hover{color:var(--white);text-decoration:underline}
+.copy{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:.78rem;color:#9fb0c4}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="../index.html" class="back">← Về portfolio</a>
+    <span class="brand">Aoi Kissa 青喫茶</span>
+    <nav aria-label="Điều hướng chính">
+      <ul>
+        <li><a href="#menu">Thực đơn</a></li>
+        <li><a href="#khong-gian">Không gian</a></li>
+        <li><a href="#dat-ban">Đặt bàn</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Trà &amp; cà phê kiểu Nhật</div>
+      <h1>Aoi Kissa<small class="jp">青喫茶</small></h1>
+      <p class="slogan">Một chén trà chậm rãi giữa phố nhanh. Nơi sự tĩnh lặng được rót đầy mỗi ngày.</p>
+      <a href="#dat-ban" class="btn">Đặt bàn</a>
+    </div>
+    <div class="vertical" aria-hidden="true">静かな一杯</div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head"><h2>Thực đơn</h2><span class="jp">お品書き</span></div>
+    <div class="rule"></div>
+    <p class="lead">Danh sách ngắn, chọn lọc. Mỗi món được pha và dọn theo từng phần nhỏ.</p>
+    <div class="menu-grid">
+      <div>
+        <div class="menu-group">
+          <h3>Trà xanh <span class="jp">緑茶</span></h3>
+          <div class="item"><div><b>Sencha</b><span class="d">Thanh, hậu ngọt nhẹ</span></div><span class="p">55.000₫</span></div>
+          <div class="item"><div><b>Gyokuro</b><span class="d">Đậm vị umami, pha riêng</span></div><span class="p">85.000₫</span></div>
+          <div class="item"><div><b>Genmaicha</b><span class="d">Trà xanh gạo rang</span></div><span class="p">55.000₫</span></div>
+        </div>
+        <div class="menu-group">
+          <h3>Matcha <span class="jp">抹茶</span></h3>
+          <div class="item"><div><b>Usucha</b><span class="d">Matcha đánh bọt, dùng nóng</span></div><span class="p">75.000₫</span></div>
+          <div class="item"><div><b>Matcha latte</b><span class="d">Sữa tươi, dùng nóng hoặc lạnh</span></div><span class="p">65.000₫</span></div>
+        </div>
+        <div class="menu-group">
+          <h3>Hojicha <span class="jp">焙じ茶</span></h3>
+          <div class="item"><div><b>Hojicha nóng</b><span class="d">Trà rang, hương khói dịu</span></div><span class="p">50.000₫</span></div>
+          <div class="item"><div><b>Hojicha latte</b><span class="d">Béo nhẹ, ít đắng</span></div><span class="p">62.000₫</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-group">
+          <h3>Bánh wagashi <span class="jp">和菓子</span></h3>
+          <div class="item"><div><b>Dorayaki nhân đậu đỏ</b><span class="d">Bánh nướng mềm</span></div><span class="p">45.000₫</span></div>
+          <div class="item"><div><b>Daifuku matcha</b><span class="d">Vỏ mochi, nhân kem trà xanh</span></div><span class="p">48.000₫</span></div>
+          <div class="item"><div><b>Nerikiri theo mùa</b><span class="d">Hình bánh thay đổi theo tháng</span></div><span class="p">58.000₫</span></div>
+        </div>
+        <div class="menu-group">
+          <h3>Cà phê kiểu Nhật <span class="jp">珈琲</span></h3>
+          <div class="item"><div><b>Cà phê phin giấy</b><span class="d">Pha tay, vị sạch</span></div><span class="p">60.000₫</span></div>
+          <div class="item"><div><b>Cold brew ủ lạnh</b><span class="d">Ủ 12 giờ, ít chua</span></div><span class="p">65.000₫</span></div>
+          <div class="item"><div><b>Kissa blend</b><span class="d">Rang vừa, hậu vị cacao</span></div><span class="p">58.000₫</span></div>
+        </div>
+        <p class="note">* Giá hư cấu, chỉ dùng cho mục đích minh họa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="khong-gian">
+  <div class="wrap">
+    <div class="sec-head"><h2>Không gian</h2><span class="jp">空間</span></div>
+    <div class="rule"></div>
+    <p class="lead">Ba khu vực, ba nhịp thời gian. Chọn chỗ ngồi theo tâm trạng của bạn.</p>
+    <div class="spaces">
+      <article class="space">
+        <div class="no">一</div>
+        <h3>Tatami</h3><div class="jp">畳</div>
+        <p>Sàn chiếu tatami, bàn thấp và đệm ngồi. Ánh sáng dịu qua cửa giấy washi, hợp cho trò chuyện nhỏ.</p>
+        <div class="meta">Phù hợp: 2–6 khách · Tháo giày khi vào</div>
+      </article>
+      <article class="space">
+        <div class="no">二</div>
+        <h3>Quầy bar</h3><div class="jp">帳場</div>
+        <p>Quầy gỗ nhìn ra khu pha chế. Ngồi xem từng chén trà và ly cà phê được pha tay.</p>
+        <div class="meta">Phù hợp: 1–2 khách · Không cần đặt trước</div>
+      </article>
+      <article class="space">
+        <div class="no">三</div>
+        <h3>Sân vườn</h3><div class="jp">庭</div>
+        <p>Góc sân nhỏ có đá, rêu và vài cây tre. Yên tĩnh, thoáng gió vào buổi chiều.</p>
+        <div class="meta">Phù hợp: 2–4 khách · Tùy thời tiết</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="dat-ban">
+  <div class="wrap book">
+    <div>
+      <div class="sec-head"><h2>Đặt bàn</h2><span class="jp">ご予約</span></div>
+      <div class="rule"></div>
+      <p>Để lại thông tin, chúng tôi sẽ giữ chỗ cho bạn. Đây là biểu mẫu minh họa của trang demo, không có dữ liệu nào được gửi đi.</p>
+      <ul class="hours">
+        <li><span>Thứ Hai – Thứ Sáu</span><span>08:00 – 21:00</span></li>
+        <li><span>Thứ Bảy – Chủ Nhật</span><span>08:00 – 22:00</span></li>
+      </ul>
+    </div>
+    <form id="booking" novalidate>
+      <div class="field">
+        <label for="name">Họ và tên</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="phone">Số điện thoại</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" required>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="date">Ngày</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="time">Giờ</label>
+          <input id="time" name="time" type="time" min="08:00" max="21:00" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="guests">Số khách</label>
+        <select id="guests" name="guests">
+          <option>1</option><option selected>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Gửi yêu cầu</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Aoi Kissa 青喫茶</h4>
+        <p>Quán trà và cà phê kiểu Nhật. Đây là trang demo với thương hiệu hư cấu.</p>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <ul>
+          <li>Địa chỉ: (hư cấu)</li>
+          <li>Điện thoại: (hư cấu)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Điều hướng</h4>
+        <ul>
+          <li><a href="#menu">Thực đơn</a></li>
+          <li><a href="#khong-gian">Không gian</a></li>
+          <li><a href="#dat-ban">Đặt bàn</a></li>
+          <li><a href="../index.html">← Về portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="year">2025</span> Aoi Kissa — Dự án demo trong portfolio, không phải quán thật.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var form = document.getElementById('booking');
+  var msg = document.getElementById('msg');
+  var date = document.getElementById('date');
+
+  // Không cho chọn ngày trong quá khứ
+  var t = new Date();
+  date.min = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0');
+
+  function show(text, isErr){
+    msg.textContent = text;
+    msg.className = 'msg show' + (isErr ? ' err' : '');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); // Không gửi dữ liệu đi đâu cả
+    var name = form.name.value.trim();
+    var phone = form.phone.value.replace(/[\s.\-]/g,'');
+    if(!name || !form.date.value || !form.time.value){
+      show('Vui lòng điền đủ họ tên, ngày và giờ.', true); return;
+    }
+    if(!/^(\+?84|0)\d{9}$/.test(phone)){
+      show('Số điện thoại chưa hợp lệ. Ví dụ: 0901234567.', true); return;
+    }
+    show('Cảm ơn ' + name + '! (Thông báo giả) Yêu cầu đặt ' + form.guests.value +
+         ' khách lúc ' + form.time.value + ', ngày ' + form.date.value +
+         ' chỉ là minh họa, không có dữ liệu nào được gửi đi.', false);
+    form.reset();
+    form.guests.value = '2';
+  });
+})();
+</script>
+</body>
+</html>

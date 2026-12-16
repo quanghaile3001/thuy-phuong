@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Vũ Thùy Phương – Portfolio</title>
+<meta name="description" content="Portfolio của Nguyễn Vũ Thùy Phương: sinh viên Nhật Bản học, thiết kế web, sáng tạo nội dung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2A44;
+  --blue:#2F6FB2;
+  --white:#FFFFFF;
+  --bg:#F5F7FA;
+  --text:#2B2F36;
+  --line:#D9DEE5;
+  --muted:#5b6472;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Be Vietnam Pro',sans-serif;color:var(--text);background:var(--white);line-height:1.7;font-size:16px}
+a{color:inherit;text-decoration:none}
+.jp{font-family:'Noto Serif JP',serif}
+.container{width:min(1080px,92%);margin:0 auto}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:600;color:var(--navy);letter-spacing:.02em}
+.brand span{font-family:'Noto Serif JP',serif;color:var(--blue);margin-left:8px;font-size:.85rem;font-weight:400}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{font-size:.92rem;color:var(--text);padding:6px 0;border-bottom:1px solid transparent;transition:.2s}
+.nav ul a:hover{color:var(--blue);border-color:var(--blue)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;color:var(--navy);cursor:pointer}
+
+/* Hero */
+.hero{background:var(--bg);border-bottom:1px solid var(--line);padding:96px 0 88px;position:relative;overflow:hidden}
+.hero::after{content:"和";font-family:'Noto Serif JP',serif;position:absolute;right:4%;bottom:-60px;font-size:20rem;line-height:1;color:var(--navy);opacity:.04;pointer-events:none}
+.hero .container{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+/* Thay khung placeholder này bằng ảnh thật sau: <img src="assets/avatar.jpg" alt="Nguyễn Vũ Thùy Phương"> */
+.avatar{width:180px;height:180px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:600;letter-spacing:.05em;border:6px solid var(--white);box-shadow:0 0 0 1px var(--line)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.eyebrow{font-family:'Noto Serif JP',serif;color:var(--blue);font-size:.9rem;letter-spacing:.25em;margin-bottom:10px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--navy);line-height:1.2;font-weight:700}
+.hero .tag{margin-top:16px;color:var(--muted);font-size:1.05rem}
+.hero .actions{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 24px;border-radius:4px;font-weight:500;font-size:.93rem;border:1px solid var(--navy);transition:.2s;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--navy);color:var(--white)}
+.btn-primary:hover{background:var(--blue);border-color:var(--blue)}
+.btn-ghost{background:transparent;color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:var(--white)}
+
+/* Sections */
+section{padding:88px 0}
+section.alt{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:44px}
+.sec-head .jp{color:var(--blue);font-size:.9rem;letter-spacing:.25em}
+.sec-head h2{color:var(--navy);font-size:1.8rem;font-weight:600;margin-top:4px;padding-bottom:14px;position:relative}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:2px;background:var(--blue)}
+
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about-grid p{color:var(--text)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info div{border:1px solid var(--line);background:var(--white);padding:16px 18px;border-radius:4px}
+.info small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.info strong{color:var(--navy);font-weight:500}
+
+.cards{display:grid;gap:24px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;transition:.25s}
+.card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,42,68,.08)}
+.card h3{color:var(--navy);font-size:1.15rem;font-weight:600}
+.card h3 .jp{color:var(--blue);font-weight:400;font-size:.95rem;margin-left:4px}
+.card .meta{color:var(--muted);font-size:.86rem;margin:6px 0 14px}
+.card p{font-size:.95rem;flex:1}
+.card .btn{margin-top:20px;align-self:flex-start;padding:8px 18px;font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--blue);color:var(--blue);padding:3px 14px;border-radius:99px;font-size:.82rem}
+.card.placeholder{border-style:dashed;background:transparent}
+.card.placeholder:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.num{font-family:'Noto Serif JP',serif;color:var(--blue);font-size:.85rem;margin-bottom:10px;letter-spacing:.15em}
+
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill{border-top:2px solid var(--navy);padding:18px 0 0}
+.skill .jp{color:var(--blue);font-size:.85rem}
+.skill h3{color:var(--navy);font-size:1.02rem;font-weight:600;margin-top:2px}
+
+.contact-box{border:1px solid var(--line);background:var(--white);border-radius:6px;padding:36px;display:flex;justify-content:space-between;gap:28px;align-items:center;flex-wrap:wrap}
+.contact-box p{margin-bottom:4px}
+.contact-box .lbl{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+
+footer{background:var(--navy);color:#c9d3df;padding:36px 0;font-size:.88rem}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer .jp{color:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:860px){
+  .cards.three,.skills{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:640px){
+  .menu-btn{display:block}
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--white);flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:8px 4%}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px 0}
+  .hero{padding:56px 0}
+  .hero .container{grid-template-columns:1fr;gap:28px;text-align:center;justify-items:center}
+  .hero .actions{justify-content:center}
+  .avatar{width:140px;height:140px;font-size:2.4rem}
+  section{padding:60px 0}
+  .cards.two,.cards.three,.skills,.info{grid-template-columns:1fr}
+  .contact-box{padding:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a href="#top" class="brand">Thùy Phương<span>プロフィール</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false">Menu</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#about">Giới thiệu</a></li>
+        <li><a href="#projects">Dự án</a></li>
+        <li><a href="#web">Thiết kế web</a></li>
+        <li><a href="#content">Nội dung</a></li>
+        <li><a href="#skills">Kỹ năng</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <!-- Thay khung placeholder "TP" bên dưới bằng ảnh thật sau: <img src="assets/avatar.jpg" alt="Nguyễn Vũ Thùy Phương"> -->
+      <div class="avatar" aria-label="Ảnh đại diện (placeholder)">TP</div>
+      <div>
+        <p class="eyebrow">ポートフォリオ</p>
+        <h1>Nguyễn Vũ Thùy Phương</h1>
+        <p class="tag">Nhật Bản học · Thiết kế web · Sáng tạo nội dung</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Xem dự án</a>
+          <a class="btn btn-ghost" href="#contact">Liên hệ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="sec-head reveal"><div class="jp">自己紹介</div><h2>Giới thiệu</h2></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>Xin chào, mình là Thùy Phương, sinh viên ngành Nhật Bản học thuộc Khoa Đông Phương học. Mình sống tại TP.HCM, quê ở Biên Hòa. Bên cạnh việc học ngôn ngữ và văn hóa Nhật Bản, mình sáng tạo nội dung số trên Facebook với khoảng 3,2K người theo dõi và thiết kế web để kể những câu chuyện văn hóa theo cách rõ ràng, tinh tế.</p>
+        </div>
+        <div class="info reveal">
+          <div><small>Ngành</small><strong>Nhật Bản học</strong></div>
+          <div><small>Trường</small><strong>[đang cập nhật]</strong></div>
+          <div><small>Tiếng Nhật JLPT</small><strong>[đang cập nhật]</strong></div>
+          <div><small>Nơi sống</small><strong>TP.HCM</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="alt">
+    <div class="container">
+      <div class="sec-head reveal"><div class="jp">プロジェクト</div><h2>Dự án</h2></div>
+      <div class="cards two">
+        <article class="card reveal">
+          <div class="num">01</div>
+          <h3>Akai Kizuna <span class="jp">(赤い絆)</span></h3>
+          <p class="meta">Tháng 3/2026 · Khoa Đông Phương học – Nhật Bản học</p>
+          <p>Dự án cộng đồng thuộc môn Kỹ năng công dân toàn cầu.</p>
+          <div class="chips"><span class="chip">Cổ điển</span><span class="chip">Tôn trọng</span><span class="chip">Chung tay</span></div>
+        </article>
+        <article class="card placeholder reveal">
+          <div class="num">02</div>
+          <h3>Dự án tiếp theo</h3>
+          <p class="meta">[đang cập nhật]</p>
+          <p>[đang cập nhật]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="web">
+    <div class="container">
+      <div class="sec-head reveal"><div class="jp">ウェブデザイン</div><h2>Thiết kế web</h2></div>
+      <div class="cards three">
+        <article class="card reveal">
+          <h3>Quán cà phê Nhật</h3>
+          <p class="meta">Demo giao diện</p>
+          <p>Trang giới thiệu quán cà phê phong cách Nhật với thực đơn và không gian tối giản.</p>
+          <a class="btn btn-ghost" href="demos/cafe-nhat.html">Xem demo</a>
+        </article>
+        <article class="card reveal">
+          <h3>Trung tâm tiếng Nhật</h3>
+          <p class="meta">Demo giao diện</p>
+          <p>Trang giới thiệu khóa học và thông tin đăng ký cho trung tâm đào tạo tiếng Nhật.</p>
+          <a class="btn btn-ghost" href="demos/trung-tam-tieng-nhat.html">Xem demo</a>
+        </article>
+        <article class="card reveal">
+          <h3>Sự kiện văn hóa</h3>
+          <p class="meta">Demo giao diện</p>
+          <p>Trang sự kiện văn hóa Nhật Bản với lịch trình và thông tin tham dự rõ ràng.</p>
+          <a class="btn btn-ghost" href="demos/su-kien-van-hoa.html">Xem demo</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="content" class="alt">
+    <div class="container">
+      <div class="sec-head reveal"><div class="jp">コンテンツ</div><h2>Sáng tạo nội dung</h2></div>
+      <div class="reveal">
+        <p style="max-width:640px">Mình chia sẻ nội dung số trên Facebook, cộng đồng hiện có khoảng 3,2K người theo dõi, xoay quanh văn hóa, học tập và những điều mình quan tâm.</p>
+        <p style="margin-top:24px"><a class="btn btn-primary" href="https://www.facebook.com/thuyphuong.nguyenvu.902" target="_blank" rel="noopener">Xem trên Facebook</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="sec-head reveal"><div class="jp">スキル</div><h2>Kỹ năng</h2></div>
+      <div class="skills">
+        <div class="skill reveal"><div class="jp">日本語</div><h3>Tiếng Nhật</h3></div>
+        <div class="skill reveal"><div class="jp">デザイン</div><h3>Thiết kế UI/web</h3></div>
+        <div class="skill reveal"><div class="jp">執筆</div><h3>Viết nội dung</h3></div>
+        <div class="skill reveal"><div class="jp">異文化</div><h3>Giao tiếp liên văn hóa</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="container">
+      <div class="sec-head reveal"><div class="jp">お問い合わせ</div><h2>Liên hệ</h2></div>
+      <div class="contact-box reveal">
+        <div>
+          <p class="lbl">Email</p>
+          <p><strong>[đang cập nhật]</strong></p>
+        </div>
+        <a class="btn btn-primary" href="https://www.facebook.com/thuyphuong.nguyenvu.902" target="_blank" rel="noopener">Nhắn tin qua Facebook</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year">2026</span> Nguyễn Vũ Thùy Phương</span>
+    <span class="jp">ありがとうございました</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const menuBtn = document.getElementById('menuBtn');
+const menu = document.getElementById('menu');
+menuBtn.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  menu.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}));
+
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+} else {
+  items.forEach(el => el.classList.add('visible'));
+}
+</script>
+</body>
+</html>
