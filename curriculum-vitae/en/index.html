@@ -92,13 +92,14 @@ h2{flex-wrap:wrap;row-gap:0}h2 .jp{white-space:nowrap}
 .toolbar>.btn-primary{width:170px}.toolbar>.btn-ghost{width:144px}.toolbar>a{white-space:nowrap}
 .toolbar .lang-sw a{width:40px;padding:0;flex:none}@view-transition{navigation:auto}.toolbar{view-transition-name:cv-toolbar}::view-transition-group(cv-toolbar){animation:none}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.l-short{display:none}@media(max-width:520px){.toolbar{gap:6px;flex-wrap:nowrap}.toolbar .lang-sw{margin-right:0}.toolbar .lang-sw a{width:36px;font-size:8.5pt}.toolbar>a{font-size:8.5pt;padding:0 8px;gap:5px}.toolbar>.btn-primary{width:76px}.toolbar>.btn-ghost{width:118px}.l-long{display:none}.l-short{display:inline}}
 </style>
 <link rel="prefetch" href="../"><link rel="prefetch" href="../ja/">
 </head>
 <body>
 <div class="toolbar">
 <nav class="lang-sw" aria-label="Language"><a href="../" hreflang="vi" lang="vi" title="Tiếng Việt">VI</a><a href="./" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="../ja/" hreflang="ja" lang="ja" title="日本語">JP</a></nav>
-<a class="btn-primary" href="cv.pdf" download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>Download PDF</a>
+<a class="btn-primary" href="cv.pdf" download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg><span class="l-long">Download PDF</span><span class="l-short">PDF</span></a>
 <a class="btn-ghost" href="../../portfolio-v1/">Portfolio<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
 </div>
 <div class="stage" id="stage">
